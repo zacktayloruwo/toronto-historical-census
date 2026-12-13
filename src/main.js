@@ -419,7 +419,8 @@ function contextItems(set) {
   const items = [];
   if (y >= 1954 && y < 1998) items.push(['pencil', 'Boundary of Metro Toronto']);
   else if (y < 1998) items.push(['limit', 'Today’s city limits']);
-  else items.push(['line', 'Today’s city limits']);
+  else items.push(['edge', 'City limits']);
+  if (set && set.kind === 'ct' && y >= 1998) items.push(['former', 'Former municipalities (before 1998)']);
   if (set && set.kind !== 'fed' && y < 1998 && state.mode === 'people') items.push(['line', `City of Toronto, ${y}`]);
   return items;
 }

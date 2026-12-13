@@ -227,6 +227,8 @@ select:focus { outline: none; border-bottom-color: var(--red); }
   -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px, #000 12px 14px, transparent 14px 17px);
   mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px, #000 12px 14px, transparent 14px 17px); }
 .sw.line { height: 0; border: 0; border-top: 1.6px solid var(--ink); }
+.sw.edge { height: 0; border: 0; border-top: 2.4px solid var(--ink); }
+.sw.former { height: 0; border: 0; border-top: 1.2px solid rgba(59, 51, 40, 0.8); }
 .sw.pencil { height: 6px; border: 0; background: var(--green-pencil); opacity: 0.85; border-radius: 3px; }
 .lg-ramp { display: flex; flex-direction: column; gap: 3px; width: 190px; }
 .lg-bar { display: block; height: 10px; border: 1px solid var(--ink-soft); }

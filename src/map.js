@@ -147,12 +147,12 @@ export async function createMap(container, dataBase, handlers) {
     labelHost.appendChild(el);
     return { el, lnglat, prio, w: 0, h: 0 };
   }
+  // Labels are moved in the same frame as the map (as MapLibre's own markers are), using sizes measured
+  // once when they are created, so nothing forces the browser to recalculate layout while panning.
+  let W = container.clientWidth, H = container.clientHeight;
   function layout() {
-    const W = container.clientWidth, H = container.clientHeight;
     const placed = [];
-    const all = [...labels].sort((a, b) => a.prio - b.prio);
-    for (const l of all) {
-      if (!l.w) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
+    for (const l of labels) {
       const p = map.project(l.lnglat);
       const box = { x: p.x - l.w / 2, y: p.y - l.h / 2, w: l.w, h: l.h };
       const ok = box.x > 2 && box.y > 2 && box.x + box.w < W - 2 && box.y + box.h < H - 2 &&
@@ -166,12 +166,14 @@ export async function createMap(container, dataBase, handlers) {
     lakeLabel.el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -50%) rotate(-17deg)`;
     if (north) north.style.transform = `rotate(${-map.getBearing()}deg)`;
   }
-  let raf = 0;
-  map.on('move', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); });
+  map.on('move', layout);
+  map.on('resize', () => { W = container.clientWidth; H = container.clientHeight; layout(); });
 
   function setLabels(list) {
     for (const l of labels) l.el.remove();
-    labels = list.map((d) => makeLabel(d.text, d.cls, d.lnglat, d.prio));
+    labels = list.map((d) => makeLabel(d.text, d.cls, d.lnglat, d.prio)).sort((a, b) => a.prio - b.prio);
+    for (const l of labels) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
+    W = container.clientWidth; H = container.clientHeight;
     layout();
   }
 
@@ -218,9 +220,10 @@ export async function createMap(container, dataBase, handlers) {
       map.setLayoutProperty('metro-band', 'visibility', metro ? 'visible' : 'none');
       // after amalgamation the limits are the city's own edge: solid ink
       map.setPaintProperty('limits', 'line-dasharray', metro || amalg ? [1, 0] : [7.5, 2.5, 1.7, 2.5]);
-      map.setPaintProperty('limits', 'line-width', amalg ? 1.6 : 1.2);
-      map.setPaintProperty('munis-line', 'line-width', amalg ? 1.4 : 0.9);
-      map.setPaintProperty('munis-line', 'line-opacity', amalg ? 0.85 : 0.6);
+      // after amalgamation: a heavy city edge, the former municipalities in a middle weight, tracts finest
+      map.setPaintProperty('limits', 'line-width', amalg ? 2.4 : 1.2);
+      map.setPaintProperty('munis-line', 'line-width', amalg ? 1.2 : 0.9);
+      map.setPaintProperty('munis-line', 'line-opacity', amalg ? 0.8 : 0.6);
       map.setPaintProperty('units-line', 'line-width', isCT ? 0.5 : 0.8);
       map.setPaintProperty('units-line', 'line-opacity', isCT ? (mode === 'map' ? 0.4 : 0.22) : 0.6);
 

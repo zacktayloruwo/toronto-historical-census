@@ -87,8 +87,9 @@ for shp in sorted(shp_dir.glob("*/*_wgs84.shp")):
     for f in fc["features"]:
         p = f["properties"]
         if is_ct:
-            # the Toronto Islands tract does not overlap the 1951 land polygons
-            m51 = p.pop("m_geosid", None) or "toronto"
+            # Two tracts overlap no 1951 municipality: the Toronto Islands (City of Toronto) and, from 2001,
+            # the Rouge land annexed from Pickering in the 1990s, which joined Scarborough
+            m51 = p.pop("m_geosid", None) or ("scarborough" if p["lx"] > -79.2 else "toronto")
             p["muni"] = m51 if year < 1967 else MUNI_1967.get(m51, m51)
             p["incity"] = 1 if year >= 1998 or p["muni"] == "toronto" else 0
         else:
