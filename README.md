@@ -1,5 +1,7 @@
 # Toronto Through the Census, 1851–2021
 
+**Live site: <https://zacktayloruwo.github.io/toronto-historical-census/>**
+
 A prototype web app for exploring the **Toronto Historical Census GIS (THCGIS)** for a high-school audience: how the census areas that cover today's City of Toronto changed (from 4 areas in 1851 to 585 census tracts in 2021), and how the city's people changed with them.
 
 The app is patterned on the School of Cities' [How Toronto expanded, year by year](https://schoolofcities.github.io/toronto-boundary-history/).
