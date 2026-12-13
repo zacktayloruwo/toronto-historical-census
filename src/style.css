@@ -216,7 +216,7 @@ select:focus { outline: none; border-bottom-color: var(--red); }
 
 /* ---------- legend, north arrow, controls ---------- */
 .legend {
-  position: absolute; left: 26px; bottom: 96px; z-index: 2; display: flex; flex-direction: column; gap: 6px;
+  position: absolute; right: 26px; bottom: 112px; z-index: 2; display: flex; flex-direction: column; gap: 6px;
   font-family: var(--head); font-size: 11.5px; letter-spacing: 0.084em; text-transform: uppercase; color: var(--ink);
   pointer-events: none; max-width: 300px;
 }
@@ -235,7 +235,7 @@ select:focus { outline: none; border-bottom-color: var(--red); }
 .lg-scale { display: flex; justify-content: space-between; letter-spacing: 0.028em; font-variant-numeric: tabular-nums; text-transform: none; }
 .lg-note { color: var(--ink-soft); font-size: 10.5px; letter-spacing: 0.07em; }
 
-.north { position: absolute; right: 30px; bottom: 132px; width: 40px; height: 72px; z-index: 2; pointer-events: none; transform-origin: 50% 40%; }
+.north { position: absolute; left: 22px; bottom: 150px; width: 40px; height: 72px; z-index: 2; pointer-events: none; transform-origin: 50% 40%; }
 .north path { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
 .north path.half { fill: var(--ink); }
 .north text { font-family: var(--head); font-size: 9px; font-weight: 500; text-anchor: middle; fill: var(--ink); letter-spacing: 0.035em; }
@@ -262,7 +262,8 @@ select:focus { outline: none; border-bottom-color: var(--red); }
 .maplibregl-ctrl-group button:disabled { opacity: 0.35; }
 .maplibregl-ctrl-top-right { top: 14px; right: 14px; }
 .maplibregl-ctrl-top-right .maplibregl-ctrl { margin: 0; }
-.maplibregl-ctrl-bottom-right { bottom: 78px; right: 14px; }
+.maplibregl-ctrl-bottom-left { bottom: 78px; left: 14px; }
+.maplibregl-ctrl-bottom-right { bottom: 78px; right: 18px; }
 .maplibregl-ctrl-scale {
   background: transparent !important; border: 1.2px solid var(--ink) !important; border-top: 0 !important; color: var(--ink) !important;
   font-family: var(--head); font-size: 10.5px; letter-spacing: 0.056em; padding: 0 4px;
@@ -325,8 +326,9 @@ select:focus { outline: none; border-bottom-color: var(--red); }
   .year-head { align-items: center; gap: 1.1rem; }
   .year-facts { padding-bottom: 0; }
   .year-facts { gap: 0.9rem; }
-  .legend { left: 12px; bottom: 82px; font-size: 10px; gap: 4px; }
+  .legend { right: 12px; bottom: 116px; font-size: 10px; gap: 4px; }
   .legend .lg-note { display: none; }
   .lg-ramp { width: 150px; }
-  .north, .maplibregl-ctrl-scale { display: none; }
+  .north { left: 22px; bottom: 120px; width: 30px; height: 54px; }
+  .maplibregl-ctrl-bottom-right { bottom: 72px; }
 }

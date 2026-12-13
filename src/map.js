@@ -55,7 +55,7 @@ export async function createMap(container, dataBase, handlers) {
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-  map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 110 }), 'bottom-right');
+  map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 110 }), 'bottom-left');
   map.addControl(new maplibregl.AttributionControl({
     compact: true,
     customAttribution: 'Boundaries: Toronto Historical Census GIS · Lake: © OpenStreetMap contributors, via School of Cities',
