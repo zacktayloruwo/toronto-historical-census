@@ -1,0 +1,66 @@
+// The year rail, after the reference app: every census on a true time scale, past years filled in,
+// the current one in red. Faint ticks above the rail show how many areas each census covers.
+const NS = 'http://www.w3.org/2000/svg';
+
+let last = null;
+let observer = null;
+
+export function renderTimeline(el, items, current, onPick) {
+  last = { el, items, current, onPick };
+  if (!observer) {
+    observer = new ResizeObserver(() => last && draw(last));
+    observer.observe(el);
+  }
+  draw(last);
+}
+
+function draw({ el, items, current, onPick }) {
+  const W = el.clientWidth || 600;
+  const H = 70;
+  const padL = 18, padR = 22, axis = 38;
+  const y0 = 1851, y1 = 2021;
+  const x = (y) => padL + ((y - y0) / (y1 - y0)) * (W - padL - padR);
+  const maxU = Math.max(...items.map((d) => d.units));
+  const tick = (u) => 2 + Math.sqrt(u / maxU) * 20;
+
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  const add = (parent, tag, attrs, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    parent.appendChild(n);
+    return n;
+  };
+
+  add(svg, 'line', { x1: x(y0), x2: x(y1), y1: axis, y2: axis, class: 'axis' });
+  add(svg, 'line', { x1: x(y0), x2: x(current), y1: axis, y2: axis, class: 'done' });
+  add(svg, 'text', { x: x(1951) - 4, y: 9, class: 'era' }, 'Census tracts');
+
+  // year labels: the current one, plus every 20 years where they do not crowd it
+  const labelYears = items.map((d) => d.year).filter((y) => y === current || ((y - y0) % 40 === 0 && Math.abs(x(y) - x(current)) > 34));
+  if (!labelYears.includes(y1) && Math.abs(x(y1) - x(current)) > 34) labelYears.push(y1);
+  // on narrow screens drop any label that would crowd the one after it (keeping the current year and 2021)
+  labelYears.sort((a, b) => a - b);
+  for (let i = labelYears.length - 2; i >= 0; i--) {
+    const y = labelYears[i];
+    if (y !== current && x(labelYears[i + 1]) - x(y) < 34) labelYears.splice(i, 1);
+  }
+
+  for (const d of items) {
+    const g = add(svg, 'g', {
+      class: `yr${d.year === current ? ' now' : d.year < current ? ' past' : ''}${d.available ? '' : ' off'}`,
+      role: 'button',
+      'aria-label': `${d.year}: ${d.units} areas${d.available ? '' : ', no data for this topic'}`,
+    });
+    const cx = x(d.year);
+    add(g, 'rect', { x: cx - 8, y: 0, width: 16, height: H, class: 'hit' });
+    add(g, 'line', { x1: cx, x2: cx, y1: axis - 7, y2: axis - 7 - tick(d.units), class: 'count' });
+    add(g, 'circle', { cx, cy: axis, r: d.year === current ? 6 : 4.2, class: 'tick' });
+    if (labelYears.includes(d.year)) add(g, 'text', { x: cx, y: axis + 24, class: 'yl' }, d.year);
+    add(g, 'title', {}, `${d.year}: ${d.units} areas${d.available ? '' : ' (topic not available)'}`);
+    g.addEventListener('click', () => onPick(d.year));
+  }
+  el.replaceChildren(svg);
+}

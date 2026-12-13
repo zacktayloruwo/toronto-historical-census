@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toronto Through the Census, 1851–2021</title>
+    <meta name="description" content="Explore 170 years of census data for the area that is now the City of Toronto: how the map of census areas changed, and how the city's people changed." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="panel" id="panel" aria-label="Controls and information">
+        <header class="rail-head">
+          <h1>Toronto through the census <span class="dates">1851–2021</span></h1>
+          <p class="dek">How the map of census areas changed, and how the city’s people changed with it.</p>
+          <button id="about-btn" class="link-btn" type="button">About the data</button>
+        </header>
+        <section class="stories" aria-label="Guided stories">
+          <h2 class="eyebrow">Stories</h2>
+          <div id="story-list" class="story-list"></div>
+          <div id="story-card" class="story-card" hidden>
+            <div class="story-head">
+              <span id="story-title" class="story-title"></span>
+              <button id="story-close" class="icon-btn" type="button" aria-label="Close story">×</button>
+            </div>
+            <p id="story-text"></p>
+            <div class="story-nav">
+              <button id="story-prev" type="button">← Back</button>
+              <span id="story-progress" class="story-progress"></span>
+              <button id="story-next" type="button" class="primary">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="mode-tabs" role="tablist">
+          <button role="tab" id="tab-map" data-mode="map" aria-selected="true">The map</button>
+          <button role="tab" id="tab-people" data-mode="people" aria-selected="false">The people</button>
+        </div>
+
+        <div id="kind-pills" class="pills" role="group" aria-label="Kind of area to show" hidden></div>
+
+        <!-- MAP MODE -->
+        <section id="map-mode" class="mode-section">
+          <p id="year-note" class="year-note"></p>
+          <div id="unit-breakdown" class="unit-breakdown"></div>
+        </section>
+
+        <!-- PEOPLE MODE -->
+        <section id="people-mode" class="mode-section" hidden>
+          <h3 class="eyebrow">Topic</h3>
+          <div id="topic-buttons" class="topic-grid"></div>
+          <p id="topic-intro" class="muted small"></p>
+          <div id="topic-unavailable" class="notice" hidden></div>
+          <div id="topic-controls">
+            <label class="field" id="cat-field">
+              <span>Group</span>
+              <select id="cat-select"></select>
+            </label>
+            <p id="cat-original" class="muted small"></p>
+            <div class="metric-toggle" id="metric-toggle" role="radiogroup"></div>
+          </div>
+          <div class="chart-block">
+            <h3 class="eyebrow" id="chart-title">Across the whole city, over time</h3>
+            <div id="trend-chart" class="trend-chart"></div>
+            <p class="muted small" id="chart-note"></p>
+          </div>
+        </section>
+
+        <section id="unit-card" class="unit-card" hidden></section>
+
+        <p id="terms-note" class="terms-note small" hidden>
+          Historical census tables use words that were common at the time, some of which are offensive today. We show them as recorded so we can learn from the past.
+        </p>
+      </aside>
+
+      <section class="map-wrap">
+        <div id="map" class="map" aria-label="Map of Toronto census areas"></div>
+        <header class="map-head" id="map-head" aria-live="polite">
+          <div class="year-head">
+            <div class="year-big" id="year-big">1851</div>
+            <div class="year-facts" id="year-facts"></div>
+          </div>
+        </header>
+        <div id="legend" class="legend" aria-live="polite"></div>
+        <svg class="north" viewBox="-14 -30 28 50" aria-hidden="true"><path d="M0 -26 L7 8 L0 3 L-7 8 Z" /><path class="half" d="M0 -26 L0 3 L-7 8 Z" /><text x="0" y="19">N</text></svg>
+        <div id="tooltip" class="tooltip" hidden></div>
+        <div id="loading" class="loading">Loading census data…</div>
+        <div class="timeline-wrap">
+          <button id="play-btn" class="play-btn" type="button" aria-label="Play through the years">▶</button>
+          <div id="timeline" class="timeline" role="slider" tabindex="0" aria-label="Census year. Ticks show how many areas each census covers."></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="about" class="about">
+      <form method="dialog"><button class="icon-btn close" aria-label="Close">×</button></form>
+      <h2>About this map</h2>
+      <p>This prototype lets you explore the <strong>Toronto Historical Census GIS</strong>, a collection of census data from 1851 to 2021 for the land that is now the City of Toronto. It was assembled by Dr. Zack Taylor at the Centre for Urban Policy and Local Governance, Western University, for the City of Toronto.</p>
+      <h3>Why do the areas keep changing?</h3>
+      <p>The census reports numbers for areas, not for individual people. Before 1951 those areas were cities, towns, townships, wards and electoral districts, and there were never more than about two dozen of them. In 1951 Statistics Canada began using <em>census tracts</em>: small, neighbourhood-sized areas that are split as the population grows. That is why the map gets much more detailed after 1951.</p>
+      <h3>Reading the numbers</h3>
+      <ul>
+        <li><strong>Share of the area’s people</strong>: of everyone living in this area, what percent belong to the group?</li>
+        <li><strong>Share of the city’s group</strong>: of everyone in the whole city who belongs to the group, what percent live in this area?</li>
+        <li>The colours are re-scaled for every year, so always check the legend.</li>
+        <li>The questions and categories changed over time. A group with the same name may mean something different in different years.</li>
+      </ul>
+      <h3>Data still being checked</h3>
+      <p>Some years of <em>Mother tongue</em> (1996, 2001) and <em>Place of birth</em> (1981, 1996, 2001, 2006, 2021) appear to have errors in this preliminary version, and they are hidden.</p>
+      <h3>Sources</h3>
+      <p>Census of Canada, 1851–2021. Historical tables digitized by the Canadian Century Research Infrastructure, The Canadian Peoples project, and Western University; 1961–1996 tables from the University of Toronto Map and Data Library; 2001–2021 from Statistics Canada. Lake Ontario and shoreline © OpenStreetMap contributors, as prepared by the School of Cities (MIT licence). Map design after the School of Cities’ <a href="https://schoolofcities.github.io/toronto-boundary-history/" target="_blank" rel="noopener">How Toronto expanded</a>.</p>
+      <p class="muted small">Prototype for demonstration. Numbers are as published by the census and have not been adjusted.</p>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+// Single-series line chart of a citywide value over census years, with hover tooltip.
+// points: [{ year, v }] where v === undefined means "topic not asked", null means "group not listed".
+const NS = 'http://www.w3.org/2000/svg';
+
+export function renderTrend(el, points, { year, format, onPick }) {
+  const W = el.clientWidth || 340;
+  const H = 150;
+  const m = { l: 46, r: 12, t: 10, b: 22 };
+  const pts = points.filter((p) => p.v != null && Number.isFinite(p.v));
+  el.replaceChildren();
+  if (!pts.length) {
+    el.innerHTML = '<p class="muted small">No citywide numbers for this group.</p>';
+    return;
+  }
+  const y0 = 1851, y1 = 2021;
+  const x = (yr) => m.l + ((yr - y0) / (y1 - y0)) * (W - m.l - m.r);
+  const maxV = Math.max(...pts.map((p) => p.v)) * 1.1 || 1;
+  const y = (v) => H - m.b - (v / maxV) * (H - m.t - m.b);
+
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  svg.setAttribute('class', 'trend');
+  const add = (tag, attrs, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    svg.appendChild(n);
+    return n;
+  };
+
+  // gridlines + y labels (3 ticks)
+  for (const f of [0, 0.5, 1]) {
+    const v = (maxV / 1.1) * f;
+    add('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid' });
+    add('text', { x: m.l - 6, y: y(v) + 4, class: 'ylab' }, format(v));
+  }
+  for (const yr of [1851, 1901, 1951, 2001]) add('text', { x: x(yr), y: H - 6, class: 'xlab' }, yr);
+
+  // line segments, broken where the group is missing
+  let seg = [];
+  const flush = () => {
+    if (seg.length > 1) add('path', { d: 'M' + seg.map((p) => `${x(p.year)},${y(p.v)}`).join('L'), class: 'line' });
+    seg = [];
+  };
+  for (const p of points) {
+    if (p.v === undefined) continue; // topic not asked: skip, keep line going
+    if (p.v === null || !Number.isFinite(p.v)) flush();
+    else seg.push(p);
+  }
+  flush();
+
+  // current-year marker
+  add('line', { x1: x(year), x2: x(year), y1: m.t, y2: H - m.b, class: 'cur' });
+  for (const p of pts) {
+    add('circle', { cx: x(p.year), cy: y(p.v), r: p.year === year ? 5 : 3, class: p.year === year ? 'dot on' : 'dot' });
+  }
+
+  // hover layer
+  const tip = document.createElement('div');
+  tip.className = 'trend-tip';
+  tip.hidden = true;
+  const hover = add('circle', { r: 6, class: 'dot hover', visibility: 'hidden' });
+  const overlay = add('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: H - m.b, fill: 'transparent' });
+  const nearest = (evt) => {
+    const r = svg.getBoundingClientRect();
+    const mx = evt.clientX - r.left;
+    return pts.reduce((a, b) => (Math.abs(x(b.year) - mx) < Math.abs(x(a.year) - mx) ? b : a));
+  };
+  overlay.addEventListener('mousemove', (evt) => {
+    const p = nearest(evt);
+    hover.setAttribute('cx', x(p.year));
+    hover.setAttribute('cy', y(p.v));
+    hover.setAttribute('visibility', 'visible');
+    tip.hidden = false;
+    tip.innerHTML = `<b>${p.year}</b> ${format(p.v)}`;
+    tip.style.left = `${Math.min(x(p.year) + 8, W - 90)}px`;
+    tip.style.top = `${y(p.v) - 30}px`;
+    overlay.style.cursor = 'pointer';
+  });
+  overlay.addEventListener('mouseleave', () => {
+    hover.setAttribute('visibility', 'hidden');
+    tip.hidden = true;
+  });
+  overlay.addEventListener('click', (evt) => onPick(nearest(evt).year));
+
+  el.appendChild(svg);
+  el.appendChild(tip);
+}
