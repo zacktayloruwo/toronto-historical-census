@@ -50,12 +50,22 @@ export const UNIT_TYPE_LABELS = {
   'census tract': 'census tract',
 };
 
-// Theme-years where the source deliverable appears to contain misaligned columns or a
-// wrong denominator. Hidden in the app until the data are re-checked.
-export const DATA_FLAGS = {
-  'Language - First Language (Mother Tongue)': [1996, 2001],
-  'Immigration - Selected Places of Birth': [1981, 1996, 2001, 2006, 2021],
-};
+// Theme-years to hide in the app because their numbers are in doubt, e.g.
+// { 'Religion': [1991] }. None at present.
+export const DATA_FLAGS = {};
+
+/** Who the percentages of a theme are out of: 'everyone' or a smaller group. */
+export function shareBase(theme, year) {
+  if (theme.startsWith('Immigration') && year >= 1961) return 'immigrants';
+  if (theme.endsWith('Age 15 and over')) return 'people aged 15 and over';
+  if (theme.endsWith('Age 20 and over')) return 'people aged 20 and over';
+  if (theme.startsWith('Occupation')) {
+    if (year < 1951) return 'people with a listed job';
+    // the 1961 source table gives the whole population as its labour force total
+    return year === 1961 ? 'everyone' : 'people in the labour force';
+  }
+  return 'everyone';
+}
 
 // Each topic gathers one or more census "themes". For each year the first theme that has
 // data is used. `pick` lists preferred categories (t_name) to show first.
@@ -91,7 +101,7 @@ export const TOPICS = [
     icon: '\u{2708}\u{FE0F}',
     themes: ['Immigration - Selected Places of Birth'],
     pick: ['United Kingdom', 'Europe - Italy', 'Asia - China'],
-    intro: 'Where people were born. Before 1951 this counts everyone; from 1961 on it counts immigrants only. Country names and borders change over time.',
+    intro: 'Where people were born. Up to 1951 this counts everyone; from 1961 on it counts immigrants only, so percentages are shares of immigrants. Country names and borders change over time.',
   },
   {
     id: 'language',
@@ -122,7 +132,7 @@ export const TOPICS = [
     label: 'Education',
     icon: '\u{1F393}',
     themes: ['Education - Highest Certificate - Age 15 and over', 'Education - Highest Certificate - Age 20 and over'],
-    pick: ["Bachelor's degree", 'University certificate, diploma or degree at bachelor level or above'],
+    pick: ['University degree (bachelor or higher)'],
     intro: 'Highest diploma or degree for people aged 15 and over (20 and over in 2001). Available from 1971.',
   },
   {

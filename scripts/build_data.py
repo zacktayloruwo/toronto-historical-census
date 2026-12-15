@@ -49,6 +49,15 @@ con.execute(
     """
 )
 
+# In 1996, 2001 and 2006 this category is Statistics Canada's "All other places of birth"
+# (every country not listed separately), not a part of Oceania as its standard label says.
+con.execute(
+    """
+    UPDATE d SET t_name = 'All other places of birth'
+    WHERE t_code = 'imb_ocea__ne' AND yr IN (1996, 2001, 2006)
+    """
+)
+
 # Main table, sorted so that the browser can prune row groups by geography set + theme.
 con.execute(
     f"""

@@ -1,7 +1,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import { initDB, q } from './db.js';
-import { KIND_ORDER, KIND_INFO, UNIT_TYPE_LABELS, UNIT_TYPE_PLURALS, DATA_FLAGS, TOPICS, YEAR_NOTES, STORIES } from './config.js';
+import { KIND_ORDER, KIND_INFO, UNIT_TYPE_LABELS, UNIT_TYPE_PLURALS, DATA_FLAGS, shareBase, TOPICS, YEAR_NOTES, STORIES } from './config.js';
 import { renderTimeline } from './timeline.js';
 import { createMap, C, RAMP } from './map.js';
 import { renderTrend } from './trend.js';
@@ -339,7 +339,7 @@ function metricLabel() {
     case 'count': return 'Number of people';
     case 'value': return t.special === 'income' ? incomeLabel(state.cat) : g;
     case 'pct_city': return `Share of the city’s ${g} population living here`;
-    default: return `${g} as % of everyone in the area`;
+    default: return `${g} as % of ${shareBase(state.cat?.theme || '', +state.year)} in the area`;
   }
 }
 
@@ -489,13 +489,18 @@ async function renderTrendNow() {
       if (!cs) return { year: y, v: undefined };
       asked.add(y);
       const r = rows.find((r) => r.yr === y && r.b === cs.id && !flagged(r.theme, y));
-      return { year: y, v: r ? r.pct : null };
+      return { year: y, v: r ? r.pct : null, base: r?.pct != null ? shareBase(r.theme, y) : null };
     });
-    title = `${state.cat.t_name}: share of the whole city`;
+    const base = shareBase(state.cat.theme, +state.year);
+    title = `${state.cat.t_name}: share of ${base === 'everyone' ? 'the whole city' : `${base}, citywide`}`;
     const missing = points.filter((p) => p.v === null).map((p) => p.year);
     note = missing.length
       ? `Breaks in the line: “${state.cat.t_name}” wasn’t a listed group in ${missing.length} census${missing.length > 1 ? 'es' : ''} that asked about this topic.`
       : '';
+    // years whose shares are out of a different group than the one in the title
+    const otherBases = new Map();
+    for (const p of points) if (p.base && p.base !== base) otherBases.set(p.base, [...(otherBases.get(p.base) || []), p.year]);
+    for (const [b, ys] of otherBases) note += ` Shares are of ${b} in ${ys.join(', ')}.`;
     if (topic.id === 'origin') note += ' After 1991 people could give several origins.';
   }
   $('chart-title').textContent = title;
@@ -529,7 +534,8 @@ async function renderUnitCard() {
     );
     if (top.length) {
       const max = Math.max(...top.map((r) => r.pct || 0));
-      html += `<h4 class="eyebrow">Largest groups here (${topic.label.toLowerCase()})</h4><ul class="bars">` +
+      const base = shareBase(state.cat.theme, +state.year);
+      html += `<h4 class="eyebrow">Largest groups here (${topic.label.toLowerCase()}${base === 'everyone' ? '' : `, % of ${base}`})</h4><ul class="bars">` +
         top.map((r) => `<li class="${r.t_name === state.cat.t_name ? 'hl' : ''}"><span class="bar-lbl">${escapeHtml(r.t_name)}</span><span class="bar-track"><span class="bar" style="width:${max ? (100 * (r.pct || 0)) / max : 0}%"></span></span><span class="bar-val">${fmtPct(r.pct)}</span></li>`).join('') +
         `</ul>`;
     }

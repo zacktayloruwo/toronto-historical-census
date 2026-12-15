@@ -39,9 +39,8 @@ npm run dev
 npm run build    # outputs dist/
 ```
 
-## Known data issues (hidden in the app)
+## Data notes
 
-A consistency check found theme-years that look like misaligned columns or wrong denominators in the source `census_data.tsv`. These are hidden through `DATA_FLAGS` in `src/config.js`:
-
-- Mother tongue: 1996 and 2001. For example, "Armenian" is 8% citywide and 62% of one Scarborough tract, while Italian drops to 0.3%.
-- Place of birth: 1996, 2001, 2006 and 2021, where the country shares are implausible. In 1981 the "immigrant population" total equals the whole population.
+- No theme-years are hidden. Mother tongue (1996, 2001) and place of birth (1981, 1996, 2001, 2006, 2021) were hidden until the THCGIS tables were rebuilt from corrected census tables in December 2026. To hide a theme-year again, add it to `DATA_FLAGS` in `src/config.js`.
+- "All other places of birth" (1996, 2001, 2006) is the census category for every country not listed separately. The THCGIS tables label it "Oceania and Other Places of Birth - Other"; `scripts/build_data.py` renames it.
+- Percentages are out of different groups by topic (`shareBase` in `src/config.js`): immigrants for place of birth from 1961, people aged 15 and over for education (20 and over in 2001), the labour force for work. The 1961 work table gives the whole population as its labour force total, so its shares are of everyone and look too low next to other years.
