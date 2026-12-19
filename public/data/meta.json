@@ -100,7 +100,7 @@
      "Population",
      "Religion"
     ],
-    "pop": 75897.0
+    "pop": 75903.0
    }
   ],
   "1881": [
@@ -127,7 +127,7 @@
      "Population",
      "Religion"
     ],
-    "pop": 113262.0
+    "pop": 113128.0
    },
    {
     "id": "toronto_1881_subunit",
@@ -140,7 +140,7 @@
      "Population",
      "Religion"
     ],
-    "pop": 113262.0
+    "pop": 113128.0
    }
   ],
   "1891": [
@@ -165,7 +165,7 @@
      "Population",
      "Religion"
     ],
-    "pop": 209502.0
+    "pop": 207450.0
    },
    {
     "id": "toronto_1891_subunit",
@@ -176,7 +176,7 @@
      "Population",
      "Religion"
     ],
-    "pop": 209502.0
+    "pop": 207450.0
    }
   ],
   "1901": [
@@ -190,7 +190,7 @@
      "Population",
      "Religion"
     ],
-    "pop": 255567.0
+    "pop": 238080.0
    },
    {
     "id": "toronto_1901_subunit",
@@ -202,7 +202,7 @@
      "Population",
      "Religion"
     ],
-    "pop": 255690.0
+    "pop": 238080.0
    }
   ],
   "1911": [
@@ -299,7 +299,7 @@
      "Population",
      "Religion"
     ],
-    "pop": 1117467.0
+    "pop": 1117470.0
    },
    {
     "id": "toronto_1951_municipalities",
@@ -341,7 +341,7 @@
     "label": "Census tracts",
     "units": 346,
     "themes": [
-     "Education - Highest Certificate - Age 15 and over",
+     "Education - Highest Level of Schooling - Age 15 and over",
      "Ethnic origin (Single Response)",
      "Immigration - Selected Places of Birth",
      "Income - Households - All Households - Total Income",
@@ -361,7 +361,7 @@
     "label": "Census tracts",
     "units": 433,
     "themes": [
-     "Education - Highest Certificate - Age 15 and over",
+     "Education - Highest Level of Schooling - Age 15 and over",
      "Ethnic origin (Single Response)",
      "Immigration - Selected Places of Birth",
      "Income - Households - All Households - Total Income",
@@ -382,7 +382,7 @@
     "label": "Census tracts",
     "units": 470,
     "themes": [
-     "Education - Highest Certificate - Age 15 and over",
+     "Education - Highest Level of Schooling - Age 15 and over",
      "Ethnic origin (Single Response)",
      "Immigration - Selected Places of Birth",
      "Income - Households - All Households - Total Income",
@@ -391,7 +391,7 @@
      "Occupation - By Class (1980 Classification)",
      "Population"
     ],
-    "pop": 2192725.0
+    "pop": 2192781.0
    }
   ],
   "1991": [
@@ -402,6 +402,7 @@
     "units": 480,
     "themes": [
      "Education - Highest Certificate - Age 15 and over",
+     "Education - Highest Level of Schooling - Age 15 and over",
      "Ethnic origin (Single Response)",
      "Immigration - Selected Places of Birth",
      "Income - Households - All Households - Total Income",
@@ -411,7 +412,7 @@
      "Population",
      "Religion"
     ],
-    "pop": 2275825.0
+    "pop": 2275732.0
    }
   ],
   "1996": [
@@ -421,7 +422,7 @@
     "label": "Census tracts",
     "units": 478,
     "themes": [
-     "Education - Highest Certificate - Age 15 and over",
+     "Education - Highest Level of Schooling - Age 15 and over",
      "Ethnic origin (Multiple Response)",
      "Immigration - Selected Places of Birth",
      "Income - Households - All Households - Total Income",
@@ -443,7 +444,7 @@
     "label": "Census tracts",
     "units": 525,
     "themes": [
-     "Education - Highest Certificate - Age 20 and over",
+     "Education - Highest Level of Schooling - Age 20 and over",
      "Ethnic origin (Multiple Response)",
      "Immigration - Selected Places of Birth",
      "Income - Households - All Households - Total Income",
@@ -560,91 +561,91 @@
  "unittypes": {
   "toronto_1951_municipalities": {
    "longbranch": "municipality",
-   "scarborough": "municipality",
-   "newtoronto": "municipality",
-   "leaside": "municipality",
    "toronto": "municipality",
    "weston": "municipality",
+   "scarborough": "municipality",
+   "newtoronto": "municipality",
+   "foresthill": "municipality",
+   "york": "municipality",
+   "eastyork": "municipality",
    "etobicoke": "municipality",
    "swansea": "municipality",
-   "eastyork": "municipality",
-   "york": "municipality",
    "northyork": "municipality",
    "mimico": "municipality",
-   "foresthill": "municipality"
+   "leaside": "municipality"
   },
   "toronto_1931_municipalities": {
    "northyork": "municipality",
    "newtoronto": "municipality",
    "etobicoke": "municipality",
+   "longbranch": "municipality",
    "york": "municipality",
    "leaside": "municipality",
-   "weston": "municipality",
+   "toronto": "municipality",
+   "foresthill": "municipality",
    "eastyork": "municipality",
    "mimico": "municipality",
-   "longbranch": "municipality",
    "scarborough": "municipality",
    "swansea": "municipality",
-   "toronto": "municipality",
-   "foresthill": "municipality"
+   "weston": "municipality"
   },
   "toronto_1911_subunit": {
    "mimico": "municipality",
    "york": "municipality",
    "northtoronto": "municipality",
    "torontoys": "fedpart",
+   "torontotn": "fed",
    "torontote": "fed",
    "torontotw": "fed",
    "etobicoke": "municipality",
+   "weston": "municipality",
    "torontotc": "fed",
    "torontots": "fed",
-   "scarborough": "municipality",
-   "torontotn": "fed",
-   "weston": "municipality"
+   "scarborough": "municipality"
   },
   "toronto_1891_municipalities": {
    "scarborough": "municipality",
-   "york": "municipality",
    "toronto": "municipality",
+   "etobicoke": "municipality",
    "weston": "municipality",
-   "etobicoke": "municipality"
+   "york": "municipality"
   },
   "toronto_1891_subunit": {
    "torwardstlawrence": "ward",
    "torwardstthomas": "ward",
-   "torwardststephenstmarkpt": "wardpart",
-   "torwardstdavid": "ward",
-   "scarborough": "municipality",
-   "torwardstjohn": "ward",
-   "weston": "municipality",
-   "torwardstpatrick": "ward",
-   "yorkw": "municipalitypart",
    "torwardstjames": "ward",
    "yorke": "municipalitypart",
-   "torwardstmarkpt": "wardpart",
+   "torwardstpatrick": "ward",
+   "yorkw": "municipalitypart",
+   "torwardstdavid": "ward",
    "torwardstalban": "ward",
    "torwardstandrew": "ward",
    "etobicoke": "municipality",
    "torwardstpaulstmatthew": "ward",
-   "torwardstgeorge": "ward"
+   "torwardstmarkpt": "wardpart",
+   "torwardstgeorge": "ward",
+   "torwardstjohn": "ward",
+   "weston": "municipality",
+   "scarborough": "municipality",
+   "torwardststephenstmarkpt": "wardpart"
   },
   "toronto_1881_subunit": {
    "torwardstandrew": "ward",
    "torwardstthomas": "ward",
+   "torwardstpatrick": "ward",
+   "yorkw": "municipalitypart",
+   "torwardstgeorge": "ward",
    "torwardstdavid": "ward",
    "torwardstjohn": "ward",
    "torwardststephen": "ward",
-   "brockton": "municipality",
-   "yorke": "municipalitypart",
    "scarborough": "municipality",
    "torwardstjames": "ward",
    "yorkville": "municipality",
-   "torwardstlawrence": "ward",
-   "torwardstgeorge": "ward",
-   "torwardstpatrick": "ward",
-   "yorkw": "municipalitypart",
    "etobicoke": "municipality",
-   "parkdale": "municipality"
+   "parkdale": "municipality",
+   "torwardstlawrence": "ward",
+   "brockton": "municipality",
+   "yorke": "municipalitypart"
   },
   "toronto_1871_municipalities": {
    "toronto": "municipality",
@@ -656,171 +657,171 @@
   "toronto_1851_subunit": {
    "etobicoke": "municipality",
    "torhouseofindustry": "institutions",
+   "torlunaticasylum": "institutions",
+   "torucc": "institutions",
+   "torlyinginhospital": "institutions",
+   "torjail": "institutions",
+   "tordispensary": "institutions",
    "torwardstandrew": "ward",
    "torwardstpatrick": "ward",
    "toruniversity": "institutions",
-   "torjail": "institutions",
-   "tordispensary": "institutions",
-   "york": "municipality",
-   "tormaternityhospital": "institutions",
-   "torlyinginhospital": "institutions",
-   "torlunaticasylum": "institutions",
-   "torucc": "institutions",
-   "torwardstlawrence": "ward",
-   "torhospital": "institutions",
    "torwardstdavid": "ward",
    "torliberties": "ward",
    "torwardstjames": "ward",
+   "torwardstlawrence": "ward",
    "scarborough": "municipality",
-   "torwardstgeorge": "ward"
+   "torwardstgeorge": "ward",
+   "tormaternityhospital": "institutions",
+   "york": "municipality",
+   "torhospital": "institutions"
   },
   "toronto_1911_municipalities": {
    "toronto": "municipality",
+   "scarborough": "municipality",
    "mimico": "municipality",
    "york": "municipality",
    "northtoronto": "municipality",
-   "weston": "municipality",
-   "scarborough": "municipality",
-   "etobicoke": "municipality"
+   "etobicoke": "municipality",
+   "weston": "municipality"
   },
   "toronto_1911_fed": {
    "torontosouth": "fed",
    "torontowest": "fed",
-   "yorksouth": "fed",
-   "torontocentre": "fed",
    "torontoeast": "fed",
-   "torontonorth": "fed",
-   "yorkcentre": "fed"
+   "yorksouth": "fed",
+   "yorkcentre": "fed",
+   "torontocentre": "fed",
+   "torontonorth": "fed"
   },
   "toronto_1901_subunit": {
    "weston": "municipality",
+   "yorkye": "municipalitypart",
+   "torward2te": "wardpart",
+   "torward2ye": "wardpart",
+   "torward3yw": "wardpart",
+   "torward4tw": "wardpart",
+   "scarborough": "municipality",
    "torward3ye": "wardpart",
    "torward4ye": "wardpart",
    "northtorontoyw": "municipality",
-   "scarborough": "municipality",
+   "northtorontoye": "municipalitypart",
+   "torward3te": "wardpart",
+   "yorkyw": "municipalitypart",
+   "torward5yw": "wardpart",
+   "torward1ye": "wardpart",
+   "torward3tc": "wardpart",
+   "torward6tw": "wardpart",
+   "torward1te": "wardpart",
+   "torward3tw": "wardpart",
+   "torward6yw": "wardpart",
    "easttoronto": "municipality",
    "etobicoke": "municipality",
    "torontojunction": "municipality",
    "torward4yw": "wardpart",
-   "torward5tw": "wardpart",
-   "torward2ye": "wardpart",
-   "torward3yw": "wardpart",
-   "torward4tw": "wardpart",
-   "torward2te": "wardpart",
-   "yorkye": "municipalitypart",
-   "torward5yw": "wardpart",
-   "torward1te": "wardpart",
-   "torward3tw": "wardpart",
-   "torward6yw": "wardpart",
-   "northtorontoye": "municipalitypart",
-   "torward3te": "wardpart",
-   "yorkyw": "municipalitypart",
-   "torward1ye": "wardpart",
-   "torward3tc": "wardpart",
-   "torward6tw": "wardpart"
+   "torward5tw": "wardpart"
   },
   "toronto_1881_municipalities": {
    "brockton": "municipality",
-   "yorkville": "municipality",
-   "york": "municipality",
    "toronto": "municipality",
    "parkdale": "municipality",
    "scarborough": "municipality",
+   "york": "municipality",
+   "yorkville": "municipality",
    "etobicoke": "municipality"
   },
   "toronto_1871_subunit": {
    "yorkw": "municipalitypart",
-   "torwardstjames": "ward",
-   "yorkville": "municipality",
-   "torwardstandrew": "ward",
-   "yorke": "municipalitypart",
-   "torwardstlawrence": "ward",
    "etobicoke": "municipality",
-   "scarborough": "municipality",
-   "torwardstdavid": "ward",
+   "torwardstjames": "ward",
    "torwardstpatrick": "ward",
    "torwardstgeorge": "ward",
-   "torwardstjohn": "ward"
+   "torwardstjohn": "ward",
+   "torwardstlawrence": "ward",
+   "yorke": "municipalitypart",
+   "scarborough": "municipality",
+   "torwardstdavid": "ward",
+   "yorkville": "municipality",
+   "torwardstandrew": "ward"
   },
   "toronto_1861_municipalities": {
    "scarborough": "municipality",
-   "etobicoke": "municipality",
-   "toronto": "municipality",
    "york": "municipality",
-   "yorkville": "municipality"
+   "etobicoke": "municipality",
+   "yorkville": "municipality",
+   "toronto": "municipality"
   },
   "toronto_1861_subunit": {
    "torwardstandrew": "ward",
    "torwardstpatrick": "ward",
-   "etobicoke": "municipality",
-   "torwardstjames": "ward",
-   "torwardstlawrence": "ward",
+   "torwardstjohn": "ward",
    "yorkville": "municipality",
    "torwardstgeorge": "ward",
-   "torwardstjohn": "ward",
-   "torwardstdavid": "ward",
    "torinstitutions": "institutions",
    "york": "municipality",
+   "torwardstdavid": "ward",
+   "scarborough": "municipality",
+   "torwardstjames": "ward",
+   "torwardstlawrence": "ward",
+   "etobicoke": "municipality"
+  },
+  "toronto_1891_fed": {
+   "torontowest": "fed",
+   "torontoeast": "fed",
+   "yorkwest": "fed",
+   "torontocentre": "fed",
+   "yorkeast": "fed"
+  },
+  "toronto_1871_fed": {
+   "torontowest": "fed",
+   "torontoeast": "fed",
+   "yorkeast": "fed",
+   "yorkwest": "fed"
+  },
+  "toronto_1921_municipalities": {
+   "york": "municipality",
+   "leaside": "municipality",
+   "mimico": "municipality",
+   "newtoronto": "municipality",
+   "weston": "municipality",
+   "toronto": "municipality",
+   "etobicoke": "municipality",
    "scarborough": "municipality"
   },
   "toronto_1941_municipalities": {
+   "mimico": "municipality",
    "etobicoke": "municipality",
    "york": "municipality",
    "weston": "municipality",
    "newtoronto": "municipality",
-   "mimico": "municipality",
-   "scarborough": "municipality",
+   "eastyork": "municipality",
+   "foresthill": "municipality",
+   "northyork": "municipality",
    "longbranch": "municipality",
    "swansea": "municipality",
-   "foresthill": "municipality",
+   "scarborough": "municipality",
    "toronto": "municipality",
-   "leaside": "municipality",
-   "eastyork": "municipality",
-   "northyork": "municipality"
+   "leaside": "municipality"
   },
   "toronto_1901_municipalities": {
-   "weston": "municipality",
-   "easttoronto": "municipality",
-   "torontojunction": "municipality",
    "etobicoke": "municipality",
-   "toronto": "municipality",
+   "weston": "municipality",
+   "torontojunction": "municipality",
    "york": "municipality",
    "scarborough": "municipality",
-   "northtoronto": "municipality"
-  },
-  "toronto_1921_municipalities": {
-   "mimico": "municipality",
-   "newtoronto": "municipality",
-   "weston": "municipality",
+   "northtoronto": "municipality",
    "toronto": "municipality",
-   "leaside": "municipality",
-   "york": "municipality",
-   "etobicoke": "municipality",
-   "scarborough": "municipality"
-  },
-  "toronto_1891_fed": {
-   "yorkwest": "fed",
-   "torontocentre": "fed",
-   "torontoeast": "fed",
-   "yorkeast": "fed",
-   "torontowest": "fed"
+   "easttoronto": "municipality"
   },
   "toronto_1881_fed": {
    "toronto": "municipality",
    "yorkeast": "fed",
    "yorkwest": "fed"
   },
-  "toronto_1871_fed": {
-   "yorkeast": "fed",
-   "torontoeast": "fed",
-   "torontowest": "fed",
-   "yorkwest": "fed"
-  },
   "toronto_1851_municipalities": {
-   "scarborough": "municipality",
-   "york": "municipality",
    "etobicoke": "municipality",
-   "toronto": "municipality"
+   "toronto": "municipality",
+   "york": "municipality",
+   "scarborough": "municipality"
   },
   "toronto_1861_city_county": {
    "toronto": "municipality",

@@ -61,8 +61,7 @@ export function shareBase(theme, year) {
   if (theme.endsWith('Age 20 and over')) return 'people aged 20 and over';
   if (theme.startsWith('Occupation')) {
     if (year < 1951) return 'people with a listed job';
-    // the 1961 source table gives the whole population as its labour force total
-    return year === 1961 ? 'everyone' : 'people in the labour force';
+    return 'people in the labour force';
   }
   return 'everyone';
 }
@@ -131,7 +130,11 @@ export const TOPICS = [
     id: 'education',
     label: 'Education',
     icon: '\u{1F393}',
-    themes: ['Education - Highest Certificate - Age 15 and over', 'Education - Highest Certificate - Age 20 and over'],
+    themes: [
+      'Education - Highest Certificate - Age 15 and over',
+      'Education - Highest Level of Schooling - Age 15 and over',
+      'Education - Highest Level of Schooling - Age 20 and over',
+    ],
     pick: ['University degree (bachelor or higher)'],
     intro: 'Highest diploma or degree for people aged 15 and over (20 and over in 2001). Available from 1971.',
   },
