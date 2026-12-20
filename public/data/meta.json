@@ -559,272 +559,272 @@
   ]
  },
  "unittypes": {
-  "toronto_1951_municipalities": {
-   "etobicoke": "municipality",
-   "swansea": "municipality",
-   "longbranch": "municipality",
-   "leaside": "municipality",
+  "toronto_1851_municipalities": {
    "york": "municipality",
-   "northyork": "municipality",
-   "mimico": "municipality",
-   "eastyork": "municipality",
+   "etobicoke": "municipality",
    "toronto": "municipality",
-   "weston": "municipality",
-   "scarborough": "municipality",
-   "newtoronto": "municipality",
-   "foresthill": "municipality"
-  },
-  "toronto_1941_municipalities": {
-   "scarborough": "municipality",
-   "northyork": "municipality",
-   "foresthill": "municipality",
-   "toronto": "municipality",
-   "leaside": "municipality",
-   "longbranch": "municipality",
-   "swansea": "municipality",
-   "mimico": "municipality",
-   "newtoronto": "municipality",
-   "eastyork": "municipality",
-   "etobicoke": "municipality",
-   "york": "municipality",
-   "weston": "municipality"
-  },
-  "toronto_1911_municipalities": {
-   "weston": "municipality",
-   "etobicoke": "municipality",
-   "scarborough": "municipality",
-   "toronto": "municipality",
-   "mimico": "municipality",
-   "york": "municipality",
-   "northtoronto": "municipality"
-  },
-  "toronto_1891_municipalities": {
-   "weston": "municipality",
-   "scarborough": "municipality",
-   "york": "municipality",
-   "etobicoke": "municipality",
-   "toronto": "municipality"
-  },
-  "toronto_1891_subunit": {
-   "scarborough": "municipality",
-   "torwardstpatrick": "ward",
-   "yorkw": "municipalitypart",
-   "torwardstlawrence": "ward",
-   "torwardstgeorge": "ward",
-   "torwardstalban": "ward",
-   "torwardstandrew": "ward",
-   "torwardststephenstmarkpt": "wardpart",
-   "torwardstmarkpt": "wardpart",
-   "torwardstjohn": "ward",
-   "weston": "municipality",
-   "torwardstjames": "ward",
-   "yorke": "municipalitypart",
-   "torwardstdavid": "ward",
-   "torwardstthomas": "ward",
-   "etobicoke": "municipality",
-   "torwardstpaulstmatthew": "ward"
-  },
-  "toronto_1881_fed": {
-   "yorkeast": "fed",
-   "yorkwest": "fed",
-   "toronto": "municipality"
-  },
-  "toronto_1871_municipalities": {
-   "york": "municipality",
-   "yorkville": "municipality",
-   "toronto": "municipality",
-   "etobicoke": "municipality",
    "scarborough": "municipality"
   },
-  "toronto_1871_subunit": {
-   "yorke": "municipalitypart",
-   "etobicoke": "municipality",
-   "torwardstgeorge": "ward",
-   "torwardstjohn": "ward",
-   "torwardstpatrick": "ward",
-   "yorkville": "municipality",
-   "torwardstandrew": "ward",
-   "scarborough": "municipality",
-   "torwardstdavid": "ward",
-   "torwardstlawrence": "ward",
-   "yorkw": "municipalitypart",
-   "torwardstjames": "ward"
-  },
-  "toronto_1861_subunit": {
-   "etobicoke": "municipality",
-   "yorkville": "municipality",
-   "torwardstgeorge": "ward",
-   "scarborough": "municipality",
-   "torinstitutions": "institutions",
-   "torwardstdavid": "ward",
-   "torwardstjames": "ward",
-   "torwardstlawrence": "ward",
-   "torwardstjohn": "ward",
-   "torwardstandrew": "ward",
-   "torwardstpatrick": "ward",
-   "york": "municipality"
-  },
-  "toronto_1851_municipalities": {
-   "scarborough": "municipality",
-   "etobicoke": "municipality",
-   "toronto": "municipality",
-   "york": "municipality"
-  },
   "toronto_1851_subunit": {
-   "york": "municipality",
-   "torlyinginhospital": "institutions",
+   "tormaternityhospital": "institutions",
    "etobicoke": "municipality",
    "torhouseofindustry": "institutions",
-   "scarborough": "municipality",
-   "torwardstgeorge": "ward",
+   "torhospital": "institutions",
    "torwardstdavid": "ward",
    "torliberties": "ward",
+   "scarborough": "municipality",
+   "torwardstgeorge": "ward",
    "torwardstlawrence": "ward",
-   "torhospital": "institutions",
-   "tormaternityhospital": "institutions",
-   "torlunaticasylum": "institutions",
-   "torucc": "institutions",
-   "torjail": "institutions",
    "tordispensary": "institutions",
-   "toruniversity": "institutions",
+   "torjail": "institutions",
    "torwardstjames": "ward",
    "torwardstandrew": "ward",
-   "torwardstpatrick": "ward"
+   "torwardstpatrick": "ward",
+   "torlyinginhospital": "institutions",
+   "toruniversity": "institutions",
+   "torlunaticasylum": "institutions",
+   "torucc": "institutions",
+   "york": "municipality"
+  },
+  "toronto_1861_municipalities": {
+   "toronto": "municipality",
+   "yorkville": "municipality",
+   "scarborough": "municipality",
+   "etobicoke": "municipality",
+   "york": "municipality"
+  },
+  "toronto_1861_subunit": {
+   "torwardstjames": "ward",
+   "torwardstlawrence": "ward",
+   "torinstitutions": "institutions",
+   "scarborough": "municipality",
+   "torwardstdavid": "ward",
+   "york": "municipality",
+   "torwardstandrew": "ward",
+   "torwardstpatrick": "ward",
+   "torwardstgeorge": "ward",
+   "yorkville": "municipality",
+   "torwardstjohn": "ward",
+   "etobicoke": "municipality"
+  },
+  "toronto_1871_subunit": {
+   "torwardstlawrence": "ward",
+   "scarborough": "municipality",
+   "torwardstdavid": "ward",
+   "torwardstpatrick": "ward",
+   "torwardstgeorge": "ward",
+   "torwardstjohn": "ward",
+   "yorkw": "municipalitypart",
+   "torwardstjames": "ward",
+   "etobicoke": "municipality",
+   "torwardstandrew": "ward",
+   "yorkville": "municipality",
+   "yorke": "municipalitypart"
+  },
+  "toronto_1881_subunit": {
+   "torwardstlawrence": "ward",
+   "torwardstandrew": "ward",
+   "parkdale": "municipality",
+   "etobicoke": "municipality",
+   "torwardstthomas": "ward",
+   "torwardstdavid": "ward",
+   "torwardstjohn": "ward",
+   "torwardststephen": "ward",
+   "torwardstgeorge": "ward",
+   "scarborough": "municipality",
+   "torwardstjames": "ward",
+   "yorkville": "municipality",
+   "torwardstpatrick": "ward",
+   "yorkw": "municipalitypart",
+   "brockton": "municipality",
+   "yorke": "municipalitypart"
+  },
+  "toronto_1891_fed": {
+   "yorkeast": "fed",
+   "torontoeast": "fed",
+   "yorkwest": "fed",
+   "torontocentre": "fed",
+   "torontowest": "fed"
+  },
+  "toronto_1891_subunit": {
+   "torwardstjohn": "ward",
+   "weston": "municipality",
+   "torwardstlawrence": "ward",
+   "torwardstalban": "ward",
+   "torwardstandrew": "ward",
+   "torwardstgeorge": "ward",
+   "torwardstmarkpt": "wardpart",
+   "etobicoke": "municipality",
+   "torwardstpaulstmatthew": "ward",
+   "torwardstthomas": "ward",
+   "torwardstpatrick": "ward",
+   "yorkw": "municipalitypart",
+   "torwardstdavid": "ward",
+   "torwardstjames": "ward",
+   "yorke": "municipalitypart",
+   "torwardststephenstmarkpt": "wardpart",
+   "scarborough": "municipality"
+  },
+  "toronto_1911_subunit": {
+   "scarborough": "municipality",
+   "torontotc": "fed",
+   "torontots": "fed",
+   "mimico": "municipality",
+   "northtoronto": "municipality",
+   "york": "municipality",
+   "weston": "municipality",
+   "torontoys": "fedpart",
+   "etobicoke": "municipality",
+   "torontote": "fed",
+   "torontotw": "fed",
+   "torontotn": "fed"
+  },
+  "toronto_1911_fed": {
+   "torontocentre": "fed",
+   "torontonorth": "fed",
+   "yorkcentre": "fed",
+   "torontosouth": "fed",
+   "torontowest": "fed",
+   "yorksouth": "fed",
+   "torontoeast": "fed"
   },
   "toronto_1931_municipalities": {
-   "longbranch": "municipality",
-   "northyork": "municipality",
-   "newtoronto": "municipality",
-   "toronto": "municipality",
-   "weston": "municipality",
-   "scarborough": "municipality",
-   "swansea": "municipality",
    "eastyork": "municipality",
    "mimico": "municipality",
-   "etobicoke": "municipality",
-   "york": "municipality",
-   "leaside": "municipality",
-   "foresthill": "municipality"
-  },
-  "toronto_1921_municipalities": {
-   "york": "municipality",
-   "etobicoke": "municipality",
-   "scarborough": "municipality",
-   "leaside": "municipality",
-   "toronto": "municipality",
-   "mimico": "municipality",
    "newtoronto": "municipality",
+   "northyork": "municipality",
+   "scarborough": "municipality",
+   "swansea": "municipality",
+   "toronto": "municipality",
+   "foresthill": "municipality",
+   "etobicoke": "municipality",
+   "leaside": "municipality",
+   "york": "municipality",
+   "longbranch": "municipality",
    "weston": "municipality"
   },
+  "toronto_1941_municipalities": {
+   "longbranch": "municipality",
+   "swansea": "municipality",
+   "leaside": "municipality",
+   "toronto": "municipality",
+   "northyork": "municipality",
+   "foresthill": "municipality",
+   "mimico": "municipality",
+   "eastyork": "municipality",
+   "etobicoke": "municipality",
+   "weston": "municipality",
+   "york": "municipality",
+   "newtoronto": "municipality",
+   "scarborough": "municipality"
+  },
+  "toronto_1951_municipalities": {
+   "eastyork": "municipality",
+   "longbranch": "municipality",
+   "mimico": "municipality",
+   "northyork": "municipality",
+   "york": "municipality",
+   "toronto": "municipality",
+   "weston": "municipality",
+   "foresthill": "municipality",
+   "newtoronto": "municipality",
+   "scarborough": "municipality",
+   "leaside": "municipality",
+   "etobicoke": "municipality",
+   "swansea": "municipality"
+  },
+  "toronto_1871_municipalities": {
+   "toronto": "municipality",
+   "scarborough": "municipality",
+   "etobicoke": "municipality",
+   "york": "municipality",
+   "yorkville": "municipality"
+  },
+  "toronto_1891_municipalities": {
+   "scarborough": "municipality",
+   "etobicoke": "municipality",
+   "toronto": "municipality",
+   "york": "municipality",
+   "weston": "municipality"
+  },
+  "toronto_1861_city_county": {
+   "yorkcounty": "county",
+   "toronto": "municipality"
+  },
+  "toronto_1881_municipalities": {
+   "etobicoke": "municipality",
+   "yorkville": "municipality",
+   "brockton": "municipality",
+   "york": "municipality",
+   "parkdale": "municipality",
+   "scarborough": "municipality",
+   "toronto": "municipality"
+  },
+  "toronto_1901_municipalities": {
+   "toronto": "municipality",
+   "northtoronto": "municipality",
+   "scarborough": "municipality",
+   "etobicoke": "municipality",
+   "york": "municipality",
+   "weston": "municipality",
+   "torontojunction": "municipality",
+   "easttoronto": "municipality"
+  },
   "toronto_1901_subunit": {
-   "torward2te": "wardpart",
-   "torward1ye": "wardpart",
-   "torward3tc": "wardpart",
-   "torward6tw": "wardpart",
-   "scarborough": "municipalitypart",
+   "torward1te": "wardpart",
+   "torward3tw": "wardpart",
+   "torward6yw": "wardpart",
    "northtorontoye": "municipalitypart",
    "northtorontoyw": "municipalitypart",
    "torward3te": "wardpart",
    "yorkyw": "municipalitypart",
-   "easttoronto": "municipality",
-   "etobicoke": "municipality",
-   "torontojunction": "municipality",
-   "torward4yw": "wardpart",
-   "torward5tw": "wardpart",
+   "torward1ye": "wardpart",
+   "torward3tc": "wardpart",
+   "torward6tw": "wardpart",
+   "scarborough": "municipalitypart",
    "torward5yw": "wardpart",
-   "torward1te": "wardpart",
-   "torward3tw": "wardpart",
-   "torward6yw": "wardpart",
-   "yorkye": "municipalitypart",
    "torward2ye": "wardpart",
    "torward3yw": "wardpart",
    "torward4tw": "wardpart",
    "weston": "municipality",
    "torward3ye": "wardpart",
-   "torward4ye": "wardpart"
-  },
-  "toronto_1881_municipalities": {
-   "york": "municipality",
-   "etobicoke": "municipality",
-   "toronto": "municipality",
-   "parkdale": "municipality",
-   "scarborough": "municipality",
-   "yorkville": "municipality",
-   "brockton": "municipality"
-  },
-  "toronto_1881_subunit": {
-   "torwardstgeorge": "ward",
-   "torwardstandrew": "ward",
-   "parkdale": "municipality",
-   "brockton": "municipality",
-   "yorke": "municipalitypart",
-   "etobicoke": "municipality",
-   "torwardstlawrence": "ward",
-   "torwardstpatrick": "ward",
-   "yorkw": "municipalitypart",
-   "scarborough": "municipality",
-   "torwardstjames": "ward",
-   "yorkville": "municipality",
-   "torwardstthomas": "ward",
-   "torwardstdavid": "ward",
-   "torwardstjohn": "ward",
-   "torwardststephen": "ward"
-  },
-  "toronto_1911_subunit": {
-   "mimico": "municipality",
-   "york": "municipality",
-   "northtoronto": "municipality",
-   "weston": "municipality",
-   "torontotc": "fed",
-   "torontots": "fed",
-   "scarborough": "municipality",
-   "torontotn": "fed",
-   "torontote": "fed",
-   "torontotw": "fed",
-   "etobicoke": "municipality",
-   "torontoys": "fedpart"
-  },
-  "toronto_1901_municipalities": {
-   "scarborough": "municipality",
-   "northtoronto": "municipality",
+   "torward4ye": "wardpart",
+   "torward2te": "wardpart",
+   "yorkye": "municipalitypart",
    "easttoronto": "municipality",
-   "toronto": "municipality",
    "etobicoke": "municipality",
    "torontojunction": "municipality",
+   "torward4yw": "wardpart",
+   "torward5tw": "wardpart"
+  },
+  "toronto_1921_municipalities": {
+   "etobicoke": "municipality",
+   "scarborough": "municipality",
+   "leaside": "municipality",
+   "mimico": "municipality",
+   "newtoronto": "municipality",
+   "weston": "municipality",
    "york": "municipality",
-   "weston": "municipality"
+   "toronto": "municipality"
   },
   "toronto_1871_fed": {
    "yorkwest": "fed",
-   "torontowest": "fed",
    "torontoeast": "fed",
-   "yorkeast": "fed"
-  },
-  "toronto_1861_municipalities": {
-   "yorkville": "municipality",
-   "toronto": "municipality",
-   "york": "municipality",
-   "etobicoke": "municipality",
-   "scarborough": "municipality"
-  },
-  "toronto_1911_fed": {
-   "yorkcentre": "fed",
-   "torontonorth": "fed",
-   "torontocentre": "fed",
-   "torontoeast": "fed",
-   "torontosouth": "fed",
-   "torontowest": "fed",
-   "yorksouth": "fed"
-  },
-  "toronto_1861_city_county": {
-   "toronto": "municipality",
-   "yorkcounty": "county"
-  },
-  "toronto_1891_fed": {
    "yorkeast": "fed",
-   "torontowest": "fed",
-   "torontoeast": "fed",
-   "torontocentre": "fed",
+   "torontowest": "fed"
+  },
+  "toronto_1911_municipalities": {
+   "etobicoke": "municipality",
+   "toronto": "municipality",
+   "mimico": "municipality",
+   "northtoronto": "municipality",
+   "york": "municipality",
+   "scarborough": "municipality",
+   "weston": "municipality"
+  },
+  "toronto_1881_fed": {
+   "toronto": "municipality",
+   "yorkeast": "fed",
    "yorkwest": "fed"
   }
  },
@@ -1112,13 +1112,13 @@
    }
   },
   "Ethnic origin (Single Response)": {
-   "Unspecified": {
-    "type": "unspecified",
-    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
-   },
    "Other Single Origins": {
     "type": "other",
     "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Unspecified": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
    },
    "Other British Origins": {
     "type": "other",
@@ -1128,7 +1128,11 @@
     "type": "other",
     "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
    },
-   "Other Asian Origins": {
+   "Other Asian origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other / Not Stated": {
     "type": "other",
     "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
    },
@@ -1136,9 +1140,9 @@
     "type": "unspecified",
     "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
    },
-   "British Isles origins, n.i.e.": {
-    "type": "other",
-    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   "British Isles, no country given": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
    },
    "Native To Canada, Not Of French Origin": {
     "type": "other",
@@ -1148,11 +1152,7 @@
     "type": "other",
     "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
    },
-   "Other / Not Stated": {
-    "type": "other",
-    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
-   },
-   "Other Asian origins": {
+   "Other European origins, n.i.e.": {
     "type": "other",
     "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
    },
@@ -1380,13 +1380,13 @@
     "type": "other",
     "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
    },
-   "None Given": {
-    "type": "other",
-    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
-   },
    "Protestant, no denomination given": {
     "type": "unspecified",
     "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "None Given": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
    },
    "Christian, no denomination given": {
     "type": "unspecified",
@@ -1404,10 +1404,6 @@
     "type": "other",
     "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
    },
-   "Protestant n.i.e": {
-    "type": "other",
-    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
-   },
    "Orthodox n.i.e": {
     "type": "other",
     "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
@@ -1420,10 +1416,14 @@
  },
  "groupParts": {
   "Ethnic origin (Single Response)": {
+   "British Isles": {
+    "1861": "Other British Isles + England Or Wales + Irish + Scottish"
+   },
    "Asian origins": {
-    "1921": "Other Asian Origins + Chinese Or Japanese + Syrian",
-    "1931": "Other Asian Origins + Chinese Or Japanese",
-    "1941": "Other Asian Origins + Chinese"
+    "1921": "Chinese Or Japanese + Other Asian Origins + Syrian",
+    "1931": "Chinese Or Japanese + Other Asian Origins",
+    "1941": "Chinese + Other Asian Origins",
+    "1961": "Chinese + Japanese + Other Asian origins + South Asian origins + Syrian"
    }
   },
   "Language - First Language (Mother Tongue)": {
@@ -1483,12 +1483,28 @@
    }
   },
   "Religion": {
+   "Catholic": {
+    "1851": "Roman Catholic",
+    "1861": "Roman Catholic",
+    "1871": "Roman Catholic",
+    "1881": "Roman Catholic",
+    "1891": "Roman Catholic",
+    "1901": "Roman Catholic",
+    "1911": "Roman Catholic",
+    "1921": "Roman Catholic",
+    "1931": "Roman Catholic",
+    "1941": "Roman Catholic",
+    "1951": "Roman Catholic + Ukrainian Catholic",
+    "1961": "Roman Catholic + Ukrainian Catholic",
+    "1971": "Roman Catholic + Ukrainian Catholic",
+    "2001": "Roman Catholic + Ukrainian Catholic"
+   },
    "Methodist": {
     "1851": "Methodists - Other + Methodists - Episcopal + Methodists - New Connection Methodist + Methodists - Wesleyan Methodist",
     "1861": "Methodists - Other + Methodists - Episcopal + Methodists - New Connection Methodist + Methodists - Wesleyan Methodist"
    },
    "Presbyterian": {
-    "1851": "Church of Scotland - Free + Church of Scotland + Presbyterian - Other",
+    "1851": "Presbyterian - Other + Church of Scotland - Free + Church of Scotland",
     "1861": "Presbyterian - United + Church of Scotland - Established + Church of Scotland - Free"
    },
    "Christian Orthodox": {
@@ -1502,12 +1518,6 @@
     "1961": "Greek Orthodox",
     "1971": "Greek Orthodox",
     "2001": "Orthodox n.i.e + Greek Orthodox + Serbian Orthodox + Ukrainian Orthodox"
-   },
-   "Catholic": {
-    "1951": "Catholic + Roman Catholic + Ukrainian Catholic",
-    "1961": "Roman Catholic + Ukrainian Catholic",
-    "1971": "Roman Catholic + Ukrainian Catholic",
-    "2001": "Roman Catholic + Ukrainian Catholic"
    }
   }
  }

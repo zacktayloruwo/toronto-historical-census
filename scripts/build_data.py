@@ -14,6 +14,7 @@ Outputs (in public/data/):
     meta.json        census years, geography sets, and themes available in each
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -60,6 +61,51 @@ con.execute(
     WHERE t_code = 'imb_ocea__ne' AND yr IN (1996, 2001, 2006)
     """
 )
+
+# Place of birth: some censuses prefix a country with its continent ("Europe - Italy")
+# and others don't ("Italy"). The code is the same, so give every code one name: drop
+# the continent prefix (except on residuals such as "Europe - Other"), and settle the
+# few codes whose wording changed. The trend links a place across years by name.
+BIRTH = "Immigration - Selected Places of Birth"
+birth_prefix = re.compile(
+    r"^(Europe|Asia|Americas|Africa|Oceania and Other Places of Birth|Oceania|"
+    r"British Possessions|United Kingdom) - "
+)
+# residuals and bare regions keep their continent: "Europe - Other", "Europe - Southern"
+birth_residual = re.compile(r"^(other|total|all other|unknown)\b|^(eastern|western|northern|southern|central)( and [\w ]+)?$", re.I)
+birth_names = {
+    "imb_amerusa_": "United States",
+    "imb_amercari": "Caribbean (West Indies)",
+    "imb_afrcrosa": "South Africa",
+    "imb_asia": "Asia",
+    "imb_asia_tot": "Asia",
+    "imb_euro_tot": "Europe",
+    "imb_brit_tot": "British possessions",
+    "imb_brit__ne": "Other British possessions",
+    "imb_brit__ns": "British, place not given",
+    "imb_cananl__": "Newfoundland",
+    "imb_cana__ns": "Canada, province not given",
+    "imb_eurosppo": "Spain or Portugal",
+    "imb_oceaaust": "Australia",
+}
+
+
+def birth_name(code, name):
+    if code in birth_names:
+        return birth_names[code]
+    m = birth_prefix.match(name)
+    if m and not birth_residual.search(name[m.end():]):
+        return name[m.end():]
+    return name
+
+
+renames = [
+    (birth_name(c, n), c, n)
+    for c, n in con.execute("SELECT DISTINCT t_code, t_name FROM d WHERE theme = ?", [BIRTH]).fetchall()
+    if birth_name(c, n) != n
+]
+con.executemany(f"UPDATE d SET t_name = ? WHERE theme = '{BIRTH}' AND t_code = ? AND t_name = ?", renames)
+print(f"place of birth: {len(renames)} names made consistent")
 
 # Religion, ethnic origin and mother tongue: replace census categories with the
 # cross-year groups of the concordance (toronto_heritage _code/08), so that a group

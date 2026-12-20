@@ -528,9 +528,12 @@ async function renderTrendNow() {
     $('chart-note').textContent = 'Incomes are in dollars of the day, so they can’t be compared across years without adjusting for inflation.';
     return;
   } else if (state.cat) {
-    // One theme only: single- and multiple-response ethnic origins are different
-    // questions, so a group is never followed from one into the other.
-    const trendThemes = state.cat.theme && topic.themes.includes(state.cat.theme) ? [state.cat.theme] : topic.themes;
+    // Ethnic origin: both questions are plotted, one-answer counts to 1991 and
+    // all-answer counts from 1996, as two series that are never joined.
+    const originTrend = topic.id === 'origin';
+    const trendThemes = originTrend
+      ? ['Ethnic origin (Single Response)', 'Ethnic origin (Multiple Response)']
+      : state.cat.theme && topic.themes.includes(state.cat.theme) ? [state.cat.theme] : topic.themes;
     const rows = await q(
       `SELECT yr, b, theme, pct FROM cw WHERE t_name = ? AND t_level >= 1 AND theme IN (${trendThemes.map(() => '?').join(',')})`,
       state.cat.t_name, ...trendThemes,
@@ -541,7 +544,8 @@ async function renderTrendNow() {
       if (!cs) return { year: y, v: undefined };
       asked.add(y);
       const r = rows.find((r) => r.yr === y && r.b === cs.id && !flagged(r.theme, y));
-      return { year: y, v: r ? r.pct : null, base: r?.pct != null ? shareBase(r.theme, y) : null };
+      const series = originTrend && cs.themes.includes('Ethnic origin (Multiple Response)') ? 'alt' : 'main';
+      return { year: y, v: r ? r.pct : null, series, base: r?.pct != null ? shareBase(r.theme, y) : null };
     });
     const base = shareBase(state.cat.theme, +state.year);
     title = `${state.cat.t_name}: share of ${base === 'everyone' ? 'the whole city' : `${base}, citywide`}`;
@@ -553,10 +557,8 @@ async function renderTrendNow() {
     const otherBases = new Map();
     for (const p of points) if (p.base && p.base !== base) otherBases.set(p.base, [...(otherBases.get(p.base) || []), p.year]);
     for (const [b, ys] of otherBases) note += ` Shares are of ${b} in ${ys.join(', ')}.`;
-    if (topic.id === 'origin') {
-      note += state.cat.theme?.includes('Multiple')
-        ? ' From 1996 people could give several origins, so this line starts in 1996 and is not joined to the earlier single-origin counts.'
-        : ' To 1991 people gave one origin. From 1996 they could give several, a different question, so the line stops in 1991.';
+    if (originTrend) {
+      note += ' Blue, to 1991: people giving this as their only origin. Green, from 1996: everyone giving it, alone or with others. The question changed, so the lines are not joined.';
     }
     const summed = Object.keys(meta.groupParts?.[state.cat.theme]?.[state.cat.t_name] || {});
     if (summed.length) note += ` In ${summed.join(', ')} this group is added up from the categories the census listed.`;
@@ -568,6 +570,9 @@ async function renderTrendNow() {
     year: state.year,
     format: fmt,
     onPick: (y) => setYear(y),
+    ...(topic.id === 'origin'
+      ? { breakAt: { year: 1993.5, label: 'new question' }, seriesLabels: { main: 'one origin only', alt: 'all answers' } }
+      : {}),
   });
 }
 

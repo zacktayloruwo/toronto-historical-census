@@ -1,11 +1,13 @@
 // Single-series line chart of a citywide value over census years, with hover tooltip.
-// points: [{ year, v }] where v === undefined means "topic not asked", null means "group not listed".
+// points: [{ year, v, series }] where v === undefined means "topic not asked", null means "group not listed".
+// series 'alt' marks a different question (drawn dashed with open dots, never joined to the main series);
+// breakAt draws a labelled rule where the question changed.
 import { calm, tween } from './motion.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 let last = { key: null, year: null };
 
-export function renderTrend(el, points, { year, format, onPick, key = '' }) {
+export function renderTrend(el, points, { year, format, onPick, key = '', breakAt = null, seriesLabels = {} }) {
   // a new series draws itself in; the same series with a new year glides its marker
   const fresh = key !== last.key;
   const glideFrom = !fresh && last.year !== year ? last.year : null;
@@ -44,16 +46,25 @@ export function renderTrend(el, points, { year, format, onPick, key = '' }) {
   }
   for (const yr of [1851, 1901, 1951, 2001]) add('text', { x: x(yr), y: H - 6, class: 'xlab' }, yr);
 
-  // line segments, broken where the group is missing
+  // where the question changed: a rule between the two series
+  if (breakAt) {
+    add('line', { x1: x(breakAt.year), x2: x(breakAt.year), y1: m.t, y2: H - m.b, class: 'qbreak' });
+    add('text', { x: x(breakAt.year) - 4, y: H - m.b - 4, class: 'qbreak-lab' }, breakAt.label);
+  }
+
+  // line segments, broken where the group is missing or the question changes
   let seg = [];
   const flush = () => {
-    if (seg.length > 1) add('path', { d: 'M' + seg.map((p) => `${x(p.year)},${y(p.v)}`).join('L'), class: 'line' });
+    if (seg.length > 1) add('path', { d: 'M' + seg.map((p) => `${x(p.year)},${y(p.v)}`).join('L'), class: seg[0].series === 'alt' ? 'line alt' : 'line' });
     seg = [];
   };
   for (const p of points) {
     if (p.v === undefined) continue; // topic not asked: skip, keep line going
     if (p.v === null || !Number.isFinite(p.v)) flush();
-    else seg.push(p);
+    else {
+      if (seg.length && seg[0].series !== p.series) flush();
+      seg.push(p);
+    }
   }
   flush();
 
@@ -61,11 +72,12 @@ export function renderTrend(el, points, { year, format, onPick, key = '' }) {
   const cur = add('line', { x1: x(year), x2: x(year), y1: m.t, y2: H - m.b, class: 'cur' });
   let on = null;
   for (const p of pts) {
-    const c = add('circle', { cx: x(p.year), cy: y(p.v), r: p.year === year ? 5 : 3, class: p.year === year ? 'dot on' : 'dot' });
+    const c = add('circle', { cx: x(p.year), cy: y(p.v), r: p.year === year ? 5 : 3, class: (p.year === year ? 'dot on' : 'dot') + (p.series === 'alt' ? ' alt' : '') });
     if (p.year === year) on = c;
   }
   if (!calm() && fresh) {
-    for (const path of svg.querySelectorAll('.line')) {
+    for (const path of svg.querySelectorAll('.line.alt')) path.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 300, fill: 'backwards' });
+    for (const path of svg.querySelectorAll('.line:not(.alt)')) {
       const len = path.getTotalLength();
       path.animate([{ strokeDasharray: `${len}`, strokeDashoffset: `${len}` }, { strokeDasharray: `${len}`, strokeDashoffset: '0' }],
         { duration: 700, easing: 'cubic-bezier(0.3, 0.6, 0.2, 1)' });
@@ -99,7 +111,8 @@ export function renderTrend(el, points, { year, format, onPick, key = '' }) {
     hover.setAttribute('cy', y(p.v));
     hover.setAttribute('visibility', 'visible');
     tip.hidden = false;
-    tip.innerHTML = `<b>${p.year}</b> ${format(p.v)}`;
+    const sl = seriesLabels[p.series || 'main'];
+    tip.innerHTML = `<b>${p.year}</b> ${format(p.v)}${sl ? `<br><span class="muted">${sl}</span>` : ''}`;
     tip.style.left = `${Math.min(x(p.year) + 8, W - 90)}px`;
     tip.style.top = `${y(p.v) - 30}px`;
     overlay.style.cursor = 'pointer';

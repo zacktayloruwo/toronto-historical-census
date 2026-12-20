@@ -10,6 +10,7 @@
   --blue-pencil: #7FA8CF;
   --blue-ink: #2E5A84;
   --green-pencil: #5BAF8A;
+  --green-ink: #2C7352; /* 5:1 on the paper */
   --lake: #E6DBB9;
   --head: 'Oswald Variable', 'Arial Narrow', sans-serif;
   --serif: 'Source Serif 4 Variable', Georgia, serif;
@@ -248,6 +249,11 @@ select:focus { outline: none; border-bottom-color: var(--red); }
 .trend .dot { fill: var(--blue-ink); stroke: var(--paper); stroke-width: 2; }
 .trend .dot.on { fill: var(--red); }
 .trend .dot.hover { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+.trend .line.alt { stroke: var(--green-ink); stroke-dasharray: 4 3; }
+.trend .dot.alt { fill: var(--green-ink); }
+.trend .dot.alt.on { fill: var(--red); }
+.trend .qbreak { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 2 3; }
+.trend .qbreak-lab { font-family: var(--head); font-size: 9.5px; letter-spacing: 0.042em; fill: var(--ink-soft); text-anchor: end; }
 .trend .cur { stroke: var(--red); stroke-width: 1; stroke-dasharray: 2 3; }
 .trend-tip, .tooltip {
   position: absolute; pointer-events: none; background: var(--paper-card); color: var(--ink); border: 1px solid var(--ink);
@@ -257,7 +263,7 @@ select:focus { outline: none; border-bottom-color: var(--red); }
 .tooltip { white-space: normal; max-width: 260px; }
 .tooltip strong { display: block; font-weight: 500; letter-spacing: 0.056em; text-transform: uppercase; }
 .tooltip b { font-weight: 500; color: var(--red); }
-#chart-note { margin-top: 0.25rem; }
+#chart-note { margin-top: 0.25rem; font-size: 0.8rem; line-height: 1.4; }
 
 /* ---------- unit card ---------- */
 .unit-card { margin-top: 1.6rem; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 0.6rem 0 0.7rem; }

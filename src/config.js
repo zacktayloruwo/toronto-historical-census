@@ -91,7 +91,7 @@ export const TOPICS = [
     icon: '\u{1F30D}',
     themes: ['Ethnic origin (Single Response)', 'Ethnic origin (Multiple Response)'],
     pick: ['Irish', 'English', 'Italian', 'Chinese', 'Jewish', 'Black'],
-    intro: 'The “origin” question tried to capture ancestry. Until 1981 people could give only one answer; from 1996 they could give several, so shares can add up to more than 100%.',
+    intro: 'The “origin” question tried to capture ancestry. Up to 1991 the counts are of people who gave one origin (from 1981, people who gave more than one appear as one group, “Multiple Responses”). From 1996 every origin people gave is counted, alone or with others, so shares can add up to more than 100% and can’t be compared directly with earlier years.',
     caution: true,
   },
   {
@@ -99,7 +99,7 @@ export const TOPICS = [
     label: 'Place of birth',
     icon: '\u{2708}\u{FE0F}',
     themes: ['Immigration - Selected Places of Birth'],
-    pick: ['United Kingdom', 'Europe - Italy', 'Asia - China'],
+    pick: ['United Kingdom', 'Italy', 'China'],
     intro: 'Where people were born. Up to 1951 this counts everyone; from 1961 on it counts immigrants only, so percentages are shares of immigrants. Country names and borders change over time.',
   },
   {
