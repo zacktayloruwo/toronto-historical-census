@@ -4,12 +4,36 @@ const NS = 'http://www.w3.org/2000/svg';
 
 let last = null;
 let observer = null;
+let more = null;
+let centred = null;
+
+// when the rail scrolls (on phones), fade the cut edge and offer a jump to the far end
+function edges(el) {
+  const max = el.scrollWidth - el.clientWidth;
+  const left = el.scrollLeft > 4, right = max > 4 && el.scrollLeft < max - 4;
+  el.classList.toggle('more-l', left);
+  el.classList.toggle('more-r', right);
+  if (more) {
+    // no room taken when the rail fits; when it scrolls, keep the room so hiding the cue can't resize the rail
+    more.hidden = max <= 4;
+    more.style.visibility = right ? 'visible' : 'hidden';
+  }
+}
 
 export function renderTimeline(el, items, current, onPick) {
   last = { el, items, current, onPick };
   if (!observer) {
     observer = new ResizeObserver(() => last && draw(last));
     observer.observe(el);
+    el.addEventListener('scroll', () => edges(el), { passive: true });
+    more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'tl-more';
+    more.tabIndex = -1;
+    more.setAttribute('aria-hidden', 'true');
+    more.textContent = '2021 →';
+    more.addEventListener('click', () => el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' }));
+    el.after(more);
   }
   draw(last);
 }
@@ -73,5 +97,8 @@ function draw({ el, items, current, onPick }) {
   el.setAttribute('aria-valuemax', y1);
   el.setAttribute('aria-valuenow', current);
   el.setAttribute('aria-valuetext', cur ? `${current}: ${cur.units} areas${cur.available ? '' : ', no data for this topic'}` : String(current));
-  if (el.scrollWidth > el.clientWidth) el.scrollLeft = x(current) - el.clientWidth / 2;
+  // recentre only when the year changes, so a reader's own scroll survives a redraw
+  if (el.scrollWidth > el.clientWidth && centred !== current) el.scrollLeft = x(current) - el.clientWidth / 2;
+  centred = current;
+  edges(el);
 }

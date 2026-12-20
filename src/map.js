@@ -60,6 +60,8 @@ export async function createMap(container, dataBase, handlers) {
     compact: true,
     customAttribution: 'Boundaries: Toronto Historical Census GIS · Lake: © OpenStreetMap contributors, via School of Cities',
   }), 'bottom-right');
+  // fold the attribution before the first paint as well as after load, so it doesn't shift the page
+  container.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
   await new Promise((res) => map.on('load', res));
   // start with the attribution folded away (it opens on the ⓘ button)
   container.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
@@ -107,14 +109,18 @@ export async function createMap(container, dataBase, handlers) {
     // on narrow screens the legend sits under the city, so leave room for it
     const lg = container.parentElement.querySelector('.legend');
     const lgRoom = W < 600 && lg ? lg.offsetHeight + parseFloat(getComputedStyle(lg).bottom) + 14 : 0;
-    const pad = { t: top, b: Math.max(118, lgRoom), l: 36, r: 64 };
+    const pad = { t: top, b: Math.max(118, lgRoom), l: 36, r: 44 };
     map.jumpTo({ center: [(bx0 + bx1) / 2, (by0 + by1) / 2], zoom: 10, bearing: BEARING });
     const px = pts.map((c) => map.project(c));
     const xs = px.map((p) => p.x), ys = px.map((p) => p.y);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     const k = Math.min((W - pad.l - pad.r) / (x1 - x0), (H - pad.t - pad.b) / (y1 - y0));
-    // centre of the city on screen should sit at the centre of the padded box
-    const c = map.unproject([(x0 + x1) / 2 - (pad.l - pad.r) / 2 / k, (y0 + y1) / 2 - (pad.t - pad.b) / 2 / k]);
+    // centre the city across the padded box; when the box is taller than the city needs, hang the city just
+    // under the heading and leave the spare height to the lake, where the legend sits (on phones the legend
+    // sits under the city, so the city stays centred above it)
+    const spare = (H - pad.t - pad.b) - (y1 - y0) * k;
+    const dy = (pad.t - pad.b) / 2 - (W < 600 ? 0 : Math.max(0, spare) / 2);
+    const c = map.unproject([(x0 + x1) / 2 - (pad.l - pad.r) / 2 / k, (y0 + y1) / 2 - dy / k]);
     map.setMinZoom(null);
     map.jumpTo({ center: c, zoom: 10 + Math.log2(k) });
     map.setMinZoom(map.getZoom() - 0.5);
@@ -141,7 +147,7 @@ export async function createMap(container, dataBase, handlers) {
 
   // ----- labels: HTML lettering laid over the map, with simple collision -----
   const labelHost = document.createElement('div');
-  labelHost.className = 'map-labels';
+  labelHost.className = 'map-labels wait';
   container.appendChild(labelHost);
   let labels = [];
   const lakeLabel = makeLabel('Lake Ontario', 'lakename', [-79.29, 43.615], -1);
@@ -215,7 +221,8 @@ export async function createMap(container, dataBase, handlers) {
     map,
     /** Draw a geography set and its context lines. */
     async showSet({ set, geo, year, mode, cityGeo, munisGeo, shoreGeo }) {
-      if (currentKey !== set.id) {
+      const fresh = currentKey !== set.id;
+      if (fresh) {
         map.removeFeatureState({ source: 'units' });
         map.getSource('units').setData(geo);
         currentKey = set.id;
@@ -258,6 +265,19 @@ export async function createMap(container, dataBase, handlers) {
         }
       }
       setLabels(list);
+      // show the lettering once the areas it names have drawn, never on a blank map
+      if (fresh) {
+        labelHost.classList.add('wait');
+        const show = () => {
+          map.off('sourcedata', onData);
+          clearTimeout(timer);
+          map.once('render', () => labelHost.classList.remove('wait'));
+          map.triggerRepaint();
+        };
+        const onData = (e) => { if (e.sourceId === 'units' && map.isSourceLoaded('units')) show(); };
+        const timer = setTimeout(show, 2000);
+        map.on('sourcedata', onData);
+      }
     },
     /** Colours for "the map" mode: inside the city / other municipalities / electoral districts / amalgamated city. */
     paintGeography(set, year) {
