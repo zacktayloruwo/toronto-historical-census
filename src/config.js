@@ -100,7 +100,7 @@ export const TOPICS = [
     icon: '\u{2708}\u{FE0F}',
     themes: ['Immigration - Selected Places of Birth'],
     pick: ['United Kingdom', 'Italy', 'China'],
-    intro: 'Where people were born. Up to 1951 this counts everyone; from 1961 on it counts immigrants only, so percentages are shares of immigrants. Country names and borders change over time.',
+    intro: 'Where people were born. Up to 1951 this counts everyone; from 1961 on it counts immigrants only, so percentages are shares of immigrants. Country names and borders change over time, and the 1981 and 1991 censuses list only regions of birth, not single countries.',
   },
   {
     id: 'language',

@@ -557,6 +557,10 @@ async function renderTrendNow() {
     const otherBases = new Map();
     for (const p of points) if (p.base && p.base !== base) otherBases.set(p.base, [...(otherBases.get(p.base) || []), p.year]);
     for (const [b, ys] of otherBases) note += ` Shares are of ${b} in ${ys.join(', ')}.`;
+    if (topic.id === 'birthplace') {
+      const regionOnly = [1981, 1991].filter((y) => missing.includes(y));
+      if (regionOnly.length) note += ` The ${regionOnly.join(' and ')} census${regionOnly.length > 1 ? 'es' : ''} list only regions of birth (such as “Europe - Southern”), not single countries.`;
+    }
     if (originTrend) {
       note += ' Blue, to 1991: people giving this as their only origin. Green, from 1996: everyone giving it, alone or with others. The question changed, so the lines are not joined.';
     }
