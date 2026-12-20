@@ -1,13 +1,20 @@
 // DuckDB-WASM setup: the census tables are Parquet files queried directly in the browser.
-import * as duckdb from '@duckdb/duckdb-wasm';
 import mvpWasm from '@duckdb/duckdb-wasm/dist/duckdb-mvp.wasm?url';
 import mvpWorker from '@duckdb/duckdb-wasm/dist/duckdb-browser-mvp.worker.js?url';
 import ehWasm from '@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?url';
 import ehWorker from '@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js?url';
 
 let conn;
+let ready;
 
-export async function initDB(dataBase) {
+/** Start loading DuckDB in the background; queries wait for it. The library is loaded on demand so the map can draw first. */
+export function initDB(dataBase) {
+  ready ??= open(dataBase);
+  return ready;
+}
+
+async function open(dataBase) {
+  const duckdb = await import('@duckdb/duckdb-wasm');
   const bundle = await duckdb.selectBundle({
     mvp: { mainModule: mvpWasm, mainWorker: mvpWorker },
     eh: { mainModule: ehWasm, mainWorker: ehWorker },
@@ -31,6 +38,7 @@ const toPlain = (v) => (typeof v === 'bigint' ? Number(v) : v);
 
 /** Run a parameterised query and return plain JS objects. */
 export async function q(sql, ...params) {
+  await ready;
   const stmt = await conn.prepare(sql);
   try {
     const res = await stmt.query(...params);

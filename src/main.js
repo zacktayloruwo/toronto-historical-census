@@ -1,3 +1,6 @@
+import '@fontsource-variable/oswald/wght.css';
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import { initDB, q } from './db.js';
@@ -93,7 +96,7 @@ function writeHash() {
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   if (p.get('year') && YEARS.includes(+p.get('year'))) state.year = +p.get('year');
-  if (p.get('mode') === 'people') state.mode = 'people';
+  state.mode = p.get('mode') === 'people' ? 'people' : 'map';
   if (topicById[p.get('topic')]) state.topic = p.get('topic');
   if (p.get('group')) state.cat = { t_name: p.get('group') };
   if (p.get('show')) state.metric = p.get('show');
@@ -642,6 +645,8 @@ function wireEvents() {
     const i = YEARS.indexOf(state.year);
     if (e.key === 'ArrowRight' && i < YEARS.length - 1) { e.preventDefault(); exitStoryIfActive(); setYear(YEARS[i + 1]); }
     if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); exitStoryIfActive(); setYear(YEARS[i - 1]); }
+    if (e.key === 'Home') { e.preventDefault(); exitStoryIfActive(); setYear(YEARS[0]); }
+    if (e.key === 'End') { e.preventDefault(); exitStoryIfActive(); setYear(YEARS[YEARS.length - 1]); }
   });
 }
 
@@ -677,8 +682,12 @@ async function boot() {
   readHash();
   renderStoryList();
   wireEvents();
+  // The map draws as soon as it and the fonts are ready; the census database loads alongside
+  // and only the people view (and area details) wait for it.
+  const db = initDB(DATA);
+  db.catch((err) => console.error('Census database failed to load', err));
   try {
-    await Promise.all([initDB(DATA), initMap(), document.fonts.ready]);
+    await Promise.all([initMap(), document.fonts.ready, state.mode === 'people' ? db : null]);
   } catch (err) {
     $('loading').textContent = 'Sorry, the map could not load. ' + err.message;
     throw err;

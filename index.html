@@ -5,11 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Toronto Through the Census, 1851–2021</title>
     <meta name="description" content="Explore 170 years of census data for the area that is now the City of Toronto: how the map of census areas changed, and how the city's people changed." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <link rel="canonical" href="https://zacktayloruwo.github.io/toronto-historical-census/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+    <meta name="theme-color" content="#FEEEC9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zacktayloruwo.github.io/toronto-historical-census/" />
+    <meta property="og:title" content="Toronto Through the Census, 1851–2021" />
+    <meta property="og:description" content="Explore 170 years of census data for the area that is now the City of Toronto: how the map of census areas changed, and how the city's people changed." />
+    <meta property="og:image" content="https://zacktayloruwo.github.io/toronto-historical-census/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Map of Toronto in 1851: the small city of wards on the lakeshore, surrounded by the townships of York, Etobicoke and Scarborough." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "Toronto Historical Census GIS",
+      "description": "Census data from 1851 to 2021 for the land that is now the City of Toronto, with the boundaries of the census areas for each year.",
+      "url": "https://zacktayloruwo.github.io/toronto-historical-census/",
+      "temporalCoverage": "1851/2021",
+      "spatialCoverage": { "@type": "Place", "name": "Toronto, Ontario, Canada" },
+      "creator": { "@type": "Person", "name": "Zack Taylor", "affiliation": { "@type": "Organization", "name": "Western University" } },
+      "isAccessibleForFree": true
+    }
+    </script>
   </head>
   <body>
+    <a class="skip" href="#timeline">Skip to the year timeline</a>
     <main class="layout">
       <aside class="panel" id="panel" aria-label="Controls and information">
         <header class="rail-head">
@@ -89,7 +113,7 @@
         <div id="loading" class="loading">Loading census data…</div>
         <div class="timeline-wrap">
           <button id="play-btn" class="play-btn" type="button" aria-label="Play through the years">▶</button>
-          <div id="timeline" class="timeline" role="slider" tabindex="0" aria-label="Census year. Ticks show how many areas each census covers."></div>
+          <div id="timeline" class="timeline" role="slider" tabindex="0" aria-label="Census year. Ticks show how many areas each census covers." aria-valuemin="1851" aria-valuemax="2021" aria-valuenow="1851"></div>
         </div>
       </section>
     </main>

@@ -15,7 +15,9 @@ export function renderTimeline(el, items, current, onPick) {
 }
 
 function draw({ el, items, current, onPick }) {
-  const W = el.clientWidth || 600;
+  // on phones the rail is drawn 760 px wide and scrolls sideways, so tract-era years (five years apart) stay tappable
+  const cw = el.clientWidth || 600;
+  const W = cw < 600 ? 760 : cw;
   const H = 70;
   const padL = 18, padR = 22, axis = 38;
   const y0 = 1851, y1 = 2021;
@@ -51,11 +53,13 @@ function draw({ el, items, current, onPick }) {
   for (const d of items) {
     const g = add(svg, 'g', {
       class: `yr${d.year === current ? ' now' : d.year < current ? ' past' : ''}${d.available ? '' : ' off'}`,
-      role: 'button',
-      'aria-label': `${d.year}: ${d.units} areas${d.available ? '' : ', no data for this topic'}`,
     });
     const cx = x(d.year);
-    add(g, 'rect', { x: cx - 8, y: 0, width: 16, height: H, class: 'hit' });
+    // each year's hit area reaches halfway to its neighbours, so the whole rail is clickable
+    const i = items.indexOf(d);
+    const left = i > 0 ? (x(items[i - 1].year) + cx) / 2 : cx - 14;
+    const right = i < items.length - 1 ? (x(items[i + 1].year) + cx) / 2 : cx + 14;
+    add(g, 'rect', { x: left, y: 0, width: right - left, height: H, class: 'hit' });
     add(g, 'line', { x1: cx, x2: cx, y1: axis - 7, y2: axis - 7 - tick(d.units), class: 'count' });
     add(g, 'circle', { cx, cy: axis, r: d.year === current ? 6 : 4.2, class: 'tick' });
     if (labelYears.includes(d.year)) add(g, 'text', { x: cx, y: axis + 24, class: 'yl' }, d.year);
@@ -63,4 +67,11 @@ function draw({ el, items, current, onPick }) {
     g.addEventListener('click', () => onPick(d.year));
   }
   el.replaceChildren(svg);
+  // the rail is a slider: say where it is, and keep the current year in view when it scrolls
+  const cur = items.find((d) => d.year === current);
+  el.setAttribute('aria-valuemin', y0);
+  el.setAttribute('aria-valuemax', y1);
+  el.setAttribute('aria-valuenow', current);
+  el.setAttribute('aria-valuetext', cur ? `${current}: ${cur.units} areas${cur.available ? '' : ', no data for this topic'}` : String(current));
+  if (el.scrollWidth > el.clientWidth) el.scrollLeft = x(current) - el.clientWidth / 2;
 }

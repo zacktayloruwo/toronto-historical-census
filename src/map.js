@@ -104,7 +104,10 @@ export async function createMap(container, dataBase, handlers) {
     // keep the city clear of the year heading laid over the top of the map
     const head = container.parentElement.querySelector('.map-head');
     const top = head ? head.offsetTop + head.offsetHeight + 18 : 30;
-    const pad = { t: top, b: 118, l: 36, r: 64 };
+    // on narrow screens the legend sits under the city, so leave room for it
+    const lg = container.parentElement.querySelector('.legend');
+    const lgRoom = W < 600 && lg ? lg.offsetHeight + parseFloat(getComputedStyle(lg).bottom) + 14 : 0;
+    const pad = { t: top, b: Math.max(118, lgRoom), l: 36, r: 64 };
     map.jumpTo({ center: [(bx0 + bx1) / 2, (by0 + by1) / 2], zoom: 10, bearing: BEARING });
     const px = pts.map((c) => map.project(c));
     const xs = px.map((p) => p.x), ys = px.map((p) => p.y);
@@ -120,17 +123,21 @@ export async function createMap(container, dataBase, handlers) {
   // re-fit when the map box or the heading changes size, unless the reader has panned or zoomed
   let userMoved = false;
   map.on('movestart', (e) => { if (e.originalEvent) userMoved = true; });
-  let lastHeadH = -1;
+  let lastHeadH = -1, lastLegendH = -1;
   const ro = new ResizeObserver(() => {
     map.resize();
     const h = container.parentElement.querySelector('.map-head')?.offsetHeight ?? 0;
-    const headChanged = h !== lastHeadH;
+    const lh = container.parentElement.querySelector('.legend')?.offsetHeight ?? 0;
+    const overlayChanged = h !== lastHeadH || lh !== lastLegendH;
     lastHeadH = h;
-    if (!userMoved || !headChanged) fit();
+    lastLegendH = lh;
+    if (!userMoved || !overlayChanged) fit();
   });
   ro.observe(container);
   const headEl = container.parentElement.querySelector('.map-head');
   if (headEl) ro.observe(headEl);
+  const legendEl = container.parentElement.querySelector('.legend');
+  if (legendEl) ro.observe(legendEl);
 
   // ----- labels: HTML lettering laid over the map, with simple collision -----
   const labelHost = document.createElement('div');
@@ -140,22 +147,25 @@ export async function createMap(container, dataBase, handlers) {
   const lakeLabel = makeLabel('Lake Ontario', 'lakename', [-79.29, 43.615], -1);
   const north = document.querySelector('.north');
 
-  function makeLabel(text, cls, lnglat, prio) {
+  function makeLabel(text, cls, lnglat, prio, km = null) {
     const el = document.createElement('div');
     el.className = `lab ${cls}`;
     el.textContent = text;
     labelHost.appendChild(el);
-    return { el, lnglat, prio, w: 0, h: 0 };
+    return { el, lnglat, prio, km, w: 0, h: 0 };
   }
   // Labels are moved in the same frame as the map (as MapLibre's own markers are), using sizes measured
   // once when they are created, so nothing forces the browser to recalculate layout while panning.
   let W = container.clientWidth, H = container.clientHeight;
   function layout() {
     const placed = [];
+    // pixels per kilometre at the map's centre, to leave unlabelled any area too small to hold its name
+    const kmPx = 1000 / (40075016.686 * Math.cos((map.getCenter().lat * Math.PI) / 180) / (512 * 2 ** map.getZoom()));
     for (const l of labels) {
       const p = map.project(l.lnglat);
       const box = { x: p.x - l.w / 2, y: p.y - l.h / 2, w: l.w, h: l.h };
-      const ok = box.x > 2 && box.y > 2 && box.x + box.w < W - 2 && box.y + box.h < H - 2 &&
+      const fits = l.km == null || l.km * kmPx >= l.w * 0.6;
+      const ok = fits && box.x > 2 && box.y > 2 && box.x + box.w < W - 2 && box.y + box.h < H - 2 &&
         !placed.some((o) => !(box.x + box.w + 4 < o.x || o.x + o.w + 4 < box.x || box.y + box.h + 2 < o.y || o.y + o.h + 2 < box.y));
       l.el.style.transform = `translate(${Math.round(box.x)}px, ${Math.round(box.y)}px)`;
       l.el.style.visibility = ok ? 'visible' : 'hidden';
@@ -171,7 +181,7 @@ export async function createMap(container, dataBase, handlers) {
 
   function setLabels(list) {
     for (const l of labels) l.el.remove();
-    labels = list.map((d) => makeLabel(d.text, d.cls, d.lnglat, d.prio)).sort((a, b) => a.prio - b.prio);
+    labels = list.map((d) => makeLabel(d.text, d.cls, d.lnglat, d.prio, d.km)).sort((a, b) => a.prio - b.prio);
     for (const l of labels) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
     W = container.clientWidth; H = container.clientHeight;
     layout();
@@ -237,6 +247,7 @@ export async function createMap(container, dataBase, handlers) {
             cls: p.incity ? 'inner' : 'member',
             lnglat: [p.lx, p.ly],
             prio: (p.incity ? 1 : 0) * 1000 - p.area_km2,
+            km: p.area_km2 > 0 ? Math.sqrt(p.area_km2) : null,
           });
         }
       } else if (munisGeo) {
