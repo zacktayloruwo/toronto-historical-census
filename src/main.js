@@ -8,6 +8,7 @@ import { KIND_ORDER, KIND_INFO, UNIT_TYPE_LABELS, UNIT_TYPE_PLURALS, DATA_FLAGS,
 import { renderTimeline } from './timeline.js';
 import { createMap, C, RAMP } from './map.js';
 import { renderTrend } from './trend.js';
+import { calm, tween, replay } from './motion.js';
 import { fmtNum, fmtPct, fmtMoney, escapeHtml } from './format.js';
 
 const DATA = import.meta.env.BASE_URL + 'data/';
@@ -151,6 +152,8 @@ function selectUnit(id) {
 }
 
 // ---------- rendering ----------
+let lastMode = null;
+const factCancels = [];
 async function render() {
   const token = ++renderToken;
   const year = state.year;
@@ -158,17 +161,26 @@ async function render() {
 
   renderTabs();
   renderTopicButtons();
-  $('year-big').textContent = year;
+  const yb = $('year-big');
+  const shownYear = +yb.textContent;
+  if (shownYear !== year) {
+    yb.textContent = year;
+    yb.classList.remove('yr-fwd', 'yr-back');
+    if (shownYear) replay(yb, year > shownYear ? 'yr-fwd' : 'yr-back');
+  }
   renderTimelineNow();
 
   const showPeople = state.mode === 'people';
   $('map-mode').hidden = showPeople;
   $('people-mode').hidden = !showPeople;
+  if (lastMode && lastMode !== state.mode) replay($(showPeople ? 'people-mode' : 'map-mode'), 'fade-in');
+  lastMode = state.mode;
   $('terms-note').hidden = !showPeople;
 
   if (!set) {
     // Topic not available this year
     currentSet = null;
+    await mapApi.freeze();
     mapApi.clearUnits();
     $('kind-pills').hidden = true;
     $('year-facts').innerHTML = '';
@@ -178,6 +190,7 @@ async function render() {
       : 'This question was not asked (or not published) in this census year.';
     showUnavailable(`<strong>No ${t.label.toLowerCase()} data for ${year}.</strong> ${reasons} Pick a highlighted year on the timeline.`);
     renderLegend(null);
+    mapApi.thaw();
     await renderTrendNow();
     selectUnit(null);
     writeHash();
@@ -197,6 +210,8 @@ async function render() {
   if (token !== renderToken) return;
   if (currentSet?.id !== set.id) state.selected = null;
   currentSet = set;
+  await mapApi.freeze();
+  if (token !== renderToken) return;
   await mapApi.showSet({ set, geo, year, mode: state.mode, cityGeo, munisGeo, shoreGeo });
   renderKindPills(year, set);
   renderYearFacts(year, set);
@@ -207,6 +222,7 @@ async function render() {
     await renderPeopleMode(year, set, geo, token);
   }
   if (token !== renderToken) return;
+  mapApi.thaw();
   renderUnitCard();
   writeHash();
 }
@@ -239,9 +255,20 @@ function renderKindPills(year, set) {
 function renderYearFacts(year, set) {
   const cs = citySetFor(year, ['Population']);
   const pop = cs?.pop;
-  $('year-facts').innerHTML = `
-    <div><span class="fact-num">${fmtNum(pop)}</span><span class="fact-lbl">people</span></div>
-    <div><span class="fact-num">${set.units}</span><span class="fact-lbl">${KIND_INFO[set.kind].label.toLowerCase()}</span></div>`;
+  const el = $('year-facts');
+  // the counts run from their old values to the new ones
+  // start from the number on screen, so an interrupted count carries on from where it is
+  const old = [...el.querySelectorAll('.fact-num')].map((n) => +n.textContent.replace(/[^\d.]/g, ''));
+  el.innerHTML = `
+    <div><span class="fact-num" data-v="${pop ?? ''}">${fmtNum(pop)}</span><span class="fact-lbl">people</span></div>
+    <div><span class="fact-num" data-v="${set.units}">${set.units}</span><span class="fact-lbl">${KIND_INFO[set.kind].label.toLowerCase()}</span></div>`;
+  factCancels.splice(0).forEach((c) => c());
+  el.querySelectorAll('.fact-num').forEach((n, i) => {
+    const to = +n.dataset.v;
+    if (!n.dataset.v || !old[i] || !Number.isFinite(to) || calm()) return;
+    n.textContent = fmtNum(old[i]);
+    factCancels.push(tween(old[i], to, 450, (v) => { n.textContent = fmtNum(Math.round(v)); }));
+  });
 }
 
 function renderMapMode(year, set) {
@@ -334,6 +361,22 @@ function pickCategory(cats, topic) {
   return cats.find((c) => c.depth === 0 && !skip.test(c.t_name)) || cats[0];
 }
 
+/** How the census built a group in this year, if it was added up from parts. */
+function groupParts(theme, name, year) {
+  return meta.groupParts?.[theme]?.[name]?.[year] || null;
+}
+
+/** Notes for groups whose meaning shifts between censuses. */
+function renderCatNote(cat, year, parts) {
+  const el = $('cat-note');
+  const lines = [];
+  const resid = meta.groupNotes?.[cat.theme]?.[cat.t_name];
+  if (resid?.note) lines.push(escapeHtml(resid.note));
+  if (parts) lines.push(`In ${year} the census did not report this group as one number, so it is added up from: ${escapeHtml(parts.split(' + ').join(', ').replace(/\.$/, ''))}.`);
+  el.innerHTML = lines.join('<br>');
+  el.hidden = !lines.length;
+}
+
 function metricLabel() {
   const t = topicById[state.topic];
   const g = state.cat?.t_name || '';
@@ -364,6 +407,7 @@ async function renderPeopleMode(year, set, geo, token) {
   if (topic.special === 'population') {
     $('cat-field').hidden = true;
     $('cat-original').textContent = '';
+    $('cat-note').hidden = true;
     state.cat = { theme: 'Population', t_name: 'Population' };
     rows = await q(`SELECT geosid, val FROM census WHERE b = ? AND theme = 'Population' AND t_level = 0`, set.id);
     const area = new Map(geo.features.map((f) => [f.properties.geosid, f.properties.area_km2]));
@@ -388,9 +432,11 @@ async function renderPeopleMode(year, set, geo, token) {
       exitStoryIfActive();
       render();
     };
-    $('cat-original').innerHTML = cat.var && cat.var.toLowerCase() !== cat.t_name.toLowerCase() && year <= 1951
+    const parts = groupParts(cat.theme, cat.t_name, year);
+    $('cat-original').innerHTML = !parts && cat.var && cat.var.toLowerCase() !== cat.t_name.toLowerCase() && year <= 1951
       ? `In the original ${year} census table this was written as “<em>${escapeHtml(cat.var)}</em>”.`
       : '';
+    renderCatNote(cat, year, parts);
     const col = state.metric === 'pct_city' ? 'pct_city' : state.metric === 'value' ? 'val' : 'pct';
     rows = await q(
       `SELECT geosid, ${col} AS v FROM census WHERE b = ? AND theme = ? AND t_name = ? AND t_code = ?`,
@@ -482,13 +528,16 @@ async function renderTrendNow() {
     $('chart-note').textContent = 'Incomes are in dollars of the day, so they can’t be compared across years without adjusting for inflation.';
     return;
   } else if (state.cat) {
+    // One theme only: single- and multiple-response ethnic origins are different
+    // questions, so a group is never followed from one into the other.
+    const trendThemes = state.cat.theme && topic.themes.includes(state.cat.theme) ? [state.cat.theme] : topic.themes;
     const rows = await q(
-      `SELECT yr, b, theme, pct FROM cw WHERE t_name = ? AND t_level >= 1 AND theme IN (${topic.themes.map(() => '?').join(',')})`,
-      state.cat.t_name, ...topic.themes,
+      `SELECT yr, b, theme, pct FROM cw WHERE t_name = ? AND t_level >= 1 AND theme IN (${trendThemes.map(() => '?').join(',')})`,
+      state.cat.t_name, ...trendThemes,
     );
     const asked = new Set();
     points = YEARS.map((y) => {
-      const cs = citySetFor(y, topic.themes);
+      const cs = citySetFor(y, trendThemes);
       if (!cs) return { year: y, v: undefined };
       asked.add(y);
       const r = rows.find((r) => r.yr === y && r.b === cs.id && !flagged(r.theme, y));
@@ -504,11 +553,18 @@ async function renderTrendNow() {
     const otherBases = new Map();
     for (const p of points) if (p.base && p.base !== base) otherBases.set(p.base, [...(otherBases.get(p.base) || []), p.year]);
     for (const [b, ys] of otherBases) note += ` Shares are of ${b} in ${ys.join(', ')}.`;
-    if (topic.id === 'origin') note += ' After 1991 people could give several origins.';
+    if (topic.id === 'origin') {
+      note += state.cat.theme?.includes('Multiple')
+        ? ' From 1996 people could give several origins, so this line starts in 1996 and is not joined to the earlier single-origin counts.'
+        : ' To 1991 people gave one origin. From 1996 they could give several, a different question, so the line stops in 1991.';
+    }
+    const summed = Object.keys(meta.groupParts?.[state.cat.theme]?.[state.cat.t_name] || {});
+    if (summed.length) note += ` In ${summed.join(', ')} this group is added up from the categories the census listed.`;
   }
   $('chart-title').textContent = title;
   $('chart-note').textContent = note.trim();
   renderTrend(el, points, {
+    key: `${state.topic}|${state.cat?.t_name ?? ''}`,
     year: state.year,
     format: fmt,
     onPick: (y) => setYear(y),
@@ -532,7 +588,7 @@ async function renderUnitCard() {
   const topic = topicById[state.topic];
   if (state.mode === 'people' && !topic.special && state.cat) {
     const top = await q(
-      `SELECT t_name, val, pct FROM census WHERE b = ? AND theme = ? AND geosid = ? AND t_level = 1 AND val > 0 ORDER BY val DESC LIMIT 8`,
+      `SELECT t_name, val, pct FROM census WHERE b = ? AND theme = ? AND geosid = ? AND (leaf OR (leaf IS NULL AND t_level = 1)) AND val > 0 ORDER BY val DESC LIMIT 8`,
       currentSet.id, state.cat.theme, id,
     );
     if (top.length) {
@@ -543,9 +599,17 @@ async function renderUnitCard() {
         `</ul>`;
     }
   }
+  const opening = card.hidden;
   card.innerHTML = html;
   card.hidden = false;
   $('unit-close').onclick = () => selectUnit(null);
+  if (calm()) return;
+  if (opening) {
+    card.animate(
+      [{ height: '0px', opacity: 0, overflow: 'hidden' }, { height: `${card.offsetHeight}px`, opacity: 1, overflow: 'hidden' }],
+      { duration: 300, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },
+    );
+  } else replay(card, 'fade-in');
 }
 
 // ----- timeline -----
@@ -566,7 +630,35 @@ function setYear(y) {
 
 // ---------- stories ----------
 function renderStoryList() {
-  $('story-list').innerHTML = STORIES.map((s, i) => `<button type="button" class="story-btn" data-story="${s.id}"><span class="no">${i + 1}</span>${escapeHtml(s.title)}</button>`).join('');
+  $('story-list').innerHTML = STORIES.map((s, i) => `<button type="button" class="story-btn" data-story="${s.id}" style="--i:${i}"><span class="no">${i + 1}</span>${escapeHtml(s.title)}</button>`).join('');
+  document.querySelector('.stories-count').textContent = STORIES.length;
+}
+
+// The stories list folds away under its heading. The reader's choice is remembered; a running story keeps it open.
+const STORIES_KEY = 'thc-stories-open';
+function setStoriesOpen(open, remember = false) {
+  const body = $('stories-body');
+  if (body.classList.contains('open') === open) return;
+  body.classList.toggle('open', open);
+  body.inert = !open;
+  // the stories drop in one by one only when the reader opens the list
+  if (open && remember) {
+    body.classList.add('opening');
+    clearTimeout(setStoriesOpen.t);
+    setStoriesOpen.t = setTimeout(() => body.classList.remove('opening'), 700);
+  }
+  $('stories-toggle').setAttribute('aria-expanded', String(open));
+  if (remember) { try { localStorage.setItem(STORIES_KEY, open ? '1' : '0'); } catch {} }
+}
+function initStoriesToggle() {
+  let saved = null;
+  try { saved = localStorage.getItem(STORIES_KEY); } catch {}
+  // start without animating: the stagger plays only when the reader opens the list
+  const body = $('stories-body');
+  body.classList.add('instant');
+  setStoriesOpen(saved !== '0');
+  requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove('instant')));
+  $('stories-toggle').addEventListener('click', () => setStoriesOpen(!body.classList.contains('open'), true));
 }
 
 function applyStoryStep() {
@@ -581,11 +673,13 @@ function applyStoryStep() {
   else if (step.mode === 'people' && !topicById[state.topic].special) state.metric = 'pct';
   $('story-title').textContent = story.title;
   $('story-text').textContent = step.text;
+  if (!$('story-card').hidden) replay($('story-text'), 'fade-in');
   $('story-progress').textContent = `${state.storyStep + 1} / ${story.steps.length}`;
   $('story-prev').disabled = state.storyStep === 0;
   $('story-next').textContent = state.storyStep === story.steps.length - 1 ? 'Finish ✓' : 'Next →';
   $('story-card').hidden = false;
   $('story-list').hidden = true;
+  setStoriesOpen(true);
   render();
 }
 
@@ -681,6 +775,7 @@ async function boot() {
   YEARS = Object.keys(meta.years).map(Number).sort((a, b) => a - b);
   readHash();
   renderStoryList();
+  initStoriesToggle();
   wireEvents();
   // The map draws as soon as it and the fonts are ready; the census database loads alongside
   // and only the people view (and area details) wait for it.

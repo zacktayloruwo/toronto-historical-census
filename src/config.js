@@ -82,7 +82,7 @@ export const TOPICS = [
     label: 'Religion',
     icon: '\u{26EA}',
     themes: ['Religion'],
-    pick: ['Catholic', 'Roman Catholic', 'Anglican', 'Jewish', 'Unaffiliated'],
+    pick: ['Catholic', 'Anglican', 'Jewish', 'Unaffiliated'],
     intro: 'Religion has been asked in every census taken in a year ending in “1”. The list of faiths changes a lot: for example the United Church was created in 1925 by merging Methodists, Congregationalists and most Presbyterians.',
   },
   {
@@ -242,7 +242,7 @@ export const STORIES = [
       { mode: 'people', topic: 'religion', year: 1871, t_name: 'Anglican', text: 'For a century Toronto was mostly Protestant. In 1871 more than a third of people were Anglican (Church of England).' },
       { mode: 'people', topic: 'religion', year: 1931, t_name: 'United Church', text: 'In 1925 Methodists, Congregationalists and most Presbyterians merged into the United Church. It shows up for the first time in 1931.' },
       { mode: 'people', topic: 'religion', year: 1931, t_name: 'Jewish', text: 'By the 1920s and 1930s, about 1 in 18 Torontonians was Jewish, concentrated in the old city.' },
-      { mode: 'people', topic: 'religion', year: 1971, t_name: 'Roman Catholic', text: 'After the Second World War, immigration from Italy, Portugal and elsewhere made Catholics the largest group.' },
+      { mode: 'people', topic: 'religion', year: 1971, t_name: 'Catholic', text: 'After the Second World War, immigration from Italy, Portugal and elsewhere made Catholics the largest group.' },
       { mode: 'people', topic: 'religion', year: 2021, t_name: 'Unaffiliated', text: 'By 2021 the largest group reports no religion at all, and Muslims, Hindus, Sikhs and Buddhists are a growing part of the city.' },
     ],
   },

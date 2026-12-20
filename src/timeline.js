@@ -1,11 +1,15 @@
 // The year rail, after the reference app: every census on a true time scale, past years filled in,
 // the current one in red. Faint ticks above the rail show how many areas each census covers.
+import { tween } from './motion.js';
+
 const NS = 'http://www.w3.org/2000/svg';
 
 let last = null;
 let observer = null;
 let more = null;
 let centred = null;
+let drawnYear = null;
+let stopLine = () => {};
 
 // when the rail scrolls (on phones), fade the cut edge and offer a jump to the far end
 function edges(el) {
@@ -61,7 +65,11 @@ function draw({ el, items, current, onPick }) {
   };
 
   add(svg, 'line', { x1: x(y0), x2: x(y1), y1: axis, y2: axis, class: 'axis' });
-  add(svg, 'line', { x1: x(y0), x2: x(current), y1: axis, y2: axis, class: 'done' });
+  // the inked "done" line runs on to the new year (only when the year changes, not on a resize)
+  const moved = drawnYear != null && drawnYear !== current;
+  const done = add(svg, 'line', { x1: x(y0), x2: x(moved ? drawnYear : current), y1: axis, y2: axis, class: 'done' });
+  stopLine();
+  stopLine = moved ? tween(x(drawnYear), x(current), 320, (v) => done.setAttribute('x2', v)) : () => {};
   add(svg, 'text', { x: x(1951) - 4, y: 9, class: 'era' }, 'Census tracts');
 
   // year labels: the current one, plus every 20 years where they do not crowd it
@@ -85,7 +93,7 @@ function draw({ el, items, current, onPick }) {
     const right = i < items.length - 1 ? (x(items[i + 1].year) + cx) / 2 : cx + 14;
     add(g, 'rect', { x: left, y: 0, width: right - left, height: H, class: 'hit' });
     add(g, 'line', { x1: cx, x2: cx, y1: axis - 7, y2: axis - 7 - tick(d.units), class: 'count' });
-    add(g, 'circle', { cx, cy: axis, r: d.year === current ? 6 : 4.2, class: 'tick' });
+    add(g, 'circle', { cx, cy: axis, r: d.year === current ? 6 : 4.2, class: `tick${d.year === current && moved ? ' pop' : ''}` });
     if (labelYears.includes(d.year)) add(g, 'text', { x: cx, y: axis + 24, class: 'yl' }, d.year);
     add(g, 'title', {}, `${d.year}: ${d.units} areas${d.available ? '' : ' (topic not available)'}`);
     g.addEventListener('click', () => onPick(d.year));
@@ -100,5 +108,6 @@ function draw({ el, items, current, onPick }) {
   // recentre only when the year changes, so a reader's own scroll survives a redraw
   if (el.scrollWidth > el.clientWidth && centred !== current) el.scrollLeft = x(current) - el.clientWidth / 2;
   centred = current;
+  drawnYear = current;
   edges(el);
 }

@@ -2,6 +2,7 @@
 // 1967 annexation map): manila paper, a washed-out lake with a blue-pencil shoreline, ink boundaries,
 // coloured-pencil bands, and letterspaced Oswald lettering. No present-day basemap.
 import maplibregl from 'maplibre-gl';
+import { calm } from './motion.js';
 
 export const C = {
   paper: '#FEEEC9',
@@ -145,6 +146,63 @@ export async function createMap(container, dataBase, handlers) {
   const legendEl = container.parentElement.querySelector('.legend');
   if (legendEl) ro.observe(legendEl);
 
+  // ----- crossfade: a still of the map as it was, laid over the new one and faded out -----
+  // freeze() copies the canvas in MapLibre's own render event (while the frame is still in the buffer);
+  // thaw() fades the copy once the new areas have drawn. One mechanism covers new years, new kinds of
+  // area and new colours.
+  const ghost = document.createElement('canvas');
+  ghost.className = 'map-ghost';
+  ghost.hidden = true;
+  container.appendChild(ghost);
+  const canvas = map.getCanvas();
+  let ghostGen = 0;
+  const hideGhost = () => { ghostGen++; ghost.hidden = true; ghost.style.transition = 'none'; ghost.style.opacity = 1; };
+  map.on('movestart', (e) => { if (e.originalEvent) hideGhost(); });
+  function freeze() {
+    if (calm() || document.hidden || !canvas.width) return Promise.resolve();
+    const gen = ++ghostGen;
+    return new Promise((res) => {
+      const grab = () => {
+        clearTimeout(timer);
+        if (gen === ghostGen) {
+          ghost.width = canvas.width;
+          ghost.height = canvas.height;
+          ghost.getContext('2d').drawImage(canvas, 0, 0);
+          ghost.style.transition = 'none';
+          ghost.style.opacity = 1;
+          ghost.hidden = false;
+          // never leave a still behind if the new view fails to arrive
+          setTimeout(() => gen === ghostGen && thaw(), 4000);
+        }
+        res();
+      };
+      // if no frame comes (a background tab), go on without a still
+      const timer = setTimeout(() => { map.off('render', grab); res(); }, 120);
+      map.once('render', grab);
+      map.triggerRepaint();
+    });
+  }
+  function thaw() {
+    if (ghost.hidden) return;
+    const gen = ghostGen;
+    let gone = false;
+    const fade = () => {
+      if (gone || gen !== ghostGen) return;
+      gone = true;
+      map.off('sourcedata', onData);
+      requestAnimationFrame(() => {
+        ghost.style.transition = 'opacity 0.38s cubic-bezier(0.2, 0.7, 0.2, 1)';
+        ghost.style.opacity = 0;
+        setTimeout(() => { if (gen === ghostGen) ghost.hidden = true; }, 420);
+      });
+    };
+    const drawn = () => { map.once('render', fade); map.triggerRepaint(); };
+    const onData = (e) => { if (e.sourceId === 'units' && map.isSourceLoaded('units')) drawn(); };
+    if (map.isSourceLoaded('units')) drawn();
+    else map.on('sourcedata', onData);
+    setTimeout(fade, 1500);
+  }
+
   // ----- labels: HTML lettering laid over the map, with simple collision -----
   const labelHost = document.createElement('div');
   labelHost.className = 'map-labels wait';
@@ -219,6 +277,8 @@ export async function createMap(container, dataBase, handlers) {
 
   return {
     map,
+    freeze,
+    thaw,
     /** Draw a geography set and its context lines. */
     async showSet({ set, geo, year, mode, cityGeo, munisGeo, shoreGeo }) {
       const fresh = currentKey !== set.id;

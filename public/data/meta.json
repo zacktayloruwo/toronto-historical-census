@@ -560,272 +560,955 @@
  },
  "unittypes": {
   "toronto_1951_municipalities": {
+   "etobicoke": "municipality",
+   "swansea": "municipality",
    "longbranch": "municipality",
+   "leaside": "municipality",
+   "york": "municipality",
+   "northyork": "municipality",
+   "mimico": "municipality",
+   "eastyork": "municipality",
    "toronto": "municipality",
    "weston": "municipality",
    "scarborough": "municipality",
    "newtoronto": "municipality",
+   "foresthill": "municipality"
+  },
+  "toronto_1941_municipalities": {
+   "scarborough": "municipality",
+   "northyork": "municipality",
    "foresthill": "municipality",
-   "york": "municipality",
+   "toronto": "municipality",
+   "leaside": "municipality",
+   "longbranch": "municipality",
+   "swansea": "municipality",
+   "mimico": "municipality",
+   "newtoronto": "municipality",
    "eastyork": "municipality",
    "etobicoke": "municipality",
-   "swansea": "municipality",
-   "northyork": "municipality",
+   "york": "municipality",
+   "weston": "municipality"
+  },
+  "toronto_1911_municipalities": {
+   "weston": "municipality",
+   "etobicoke": "municipality",
+   "scarborough": "municipality",
+   "toronto": "municipality",
    "mimico": "municipality",
-   "leaside": "municipality"
+   "york": "municipality",
+   "northtoronto": "municipality"
+  },
+  "toronto_1891_municipalities": {
+   "weston": "municipality",
+   "scarborough": "municipality",
+   "york": "municipality",
+   "etobicoke": "municipality",
+   "toronto": "municipality"
+  },
+  "toronto_1891_subunit": {
+   "scarborough": "municipality",
+   "torwardstpatrick": "ward",
+   "yorkw": "municipalitypart",
+   "torwardstlawrence": "ward",
+   "torwardstgeorge": "ward",
+   "torwardstalban": "ward",
+   "torwardstandrew": "ward",
+   "torwardststephenstmarkpt": "wardpart",
+   "torwardstmarkpt": "wardpart",
+   "torwardstjohn": "ward",
+   "weston": "municipality",
+   "torwardstjames": "ward",
+   "yorke": "municipalitypart",
+   "torwardstdavid": "ward",
+   "torwardstthomas": "ward",
+   "etobicoke": "municipality",
+   "torwardstpaulstmatthew": "ward"
+  },
+  "toronto_1881_fed": {
+   "yorkeast": "fed",
+   "yorkwest": "fed",
+   "toronto": "municipality"
+  },
+  "toronto_1871_municipalities": {
+   "york": "municipality",
+   "yorkville": "municipality",
+   "toronto": "municipality",
+   "etobicoke": "municipality",
+   "scarborough": "municipality"
+  },
+  "toronto_1871_subunit": {
+   "yorke": "municipalitypart",
+   "etobicoke": "municipality",
+   "torwardstgeorge": "ward",
+   "torwardstjohn": "ward",
+   "torwardstpatrick": "ward",
+   "yorkville": "municipality",
+   "torwardstandrew": "ward",
+   "scarborough": "municipality",
+   "torwardstdavid": "ward",
+   "torwardstlawrence": "ward",
+   "yorkw": "municipalitypart",
+   "torwardstjames": "ward"
+  },
+  "toronto_1861_subunit": {
+   "etobicoke": "municipality",
+   "yorkville": "municipality",
+   "torwardstgeorge": "ward",
+   "scarborough": "municipality",
+   "torinstitutions": "institutions",
+   "torwardstdavid": "ward",
+   "torwardstjames": "ward",
+   "torwardstlawrence": "ward",
+   "torwardstjohn": "ward",
+   "torwardstandrew": "ward",
+   "torwardstpatrick": "ward",
+   "york": "municipality"
+  },
+  "toronto_1851_municipalities": {
+   "scarborough": "municipality",
+   "etobicoke": "municipality",
+   "toronto": "municipality",
+   "york": "municipality"
+  },
+  "toronto_1851_subunit": {
+   "york": "municipality",
+   "torlyinginhospital": "institutions",
+   "etobicoke": "municipality",
+   "torhouseofindustry": "institutions",
+   "scarborough": "municipality",
+   "torwardstgeorge": "ward",
+   "torwardstdavid": "ward",
+   "torliberties": "ward",
+   "torwardstlawrence": "ward",
+   "torhospital": "institutions",
+   "tormaternityhospital": "institutions",
+   "torlunaticasylum": "institutions",
+   "torucc": "institutions",
+   "torjail": "institutions",
+   "tordispensary": "institutions",
+   "toruniversity": "institutions",
+   "torwardstjames": "ward",
+   "torwardstandrew": "ward",
+   "torwardstpatrick": "ward"
   },
   "toronto_1931_municipalities": {
+   "longbranch": "municipality",
    "northyork": "municipality",
    "newtoronto": "municipality",
-   "etobicoke": "municipality",
-   "longbranch": "municipality",
-   "york": "municipality",
-   "leaside": "municipality",
    "toronto": "municipality",
-   "foresthill": "municipality",
-   "eastyork": "municipality",
-   "mimico": "municipality",
+   "weston": "municipality",
    "scarborough": "municipality",
    "swansea": "municipality",
+   "eastyork": "municipality",
+   "mimico": "municipality",
+   "etobicoke": "municipality",
+   "york": "municipality",
+   "leaside": "municipality",
+   "foresthill": "municipality"
+  },
+  "toronto_1921_municipalities": {
+   "york": "municipality",
+   "etobicoke": "municipality",
+   "scarborough": "municipality",
+   "leaside": "municipality",
+   "toronto": "municipality",
+   "mimico": "municipality",
+   "newtoronto": "municipality",
    "weston": "municipality"
+  },
+  "toronto_1901_subunit": {
+   "torward2te": "wardpart",
+   "torward1ye": "wardpart",
+   "torward3tc": "wardpart",
+   "torward6tw": "wardpart",
+   "scarborough": "municipalitypart",
+   "northtorontoye": "municipalitypart",
+   "northtorontoyw": "municipalitypart",
+   "torward3te": "wardpart",
+   "yorkyw": "municipalitypart",
+   "easttoronto": "municipality",
+   "etobicoke": "municipality",
+   "torontojunction": "municipality",
+   "torward4yw": "wardpart",
+   "torward5tw": "wardpart",
+   "torward5yw": "wardpart",
+   "torward1te": "wardpart",
+   "torward3tw": "wardpart",
+   "torward6yw": "wardpart",
+   "yorkye": "municipalitypart",
+   "torward2ye": "wardpart",
+   "torward3yw": "wardpart",
+   "torward4tw": "wardpart",
+   "weston": "municipality",
+   "torward3ye": "wardpart",
+   "torward4ye": "wardpart"
+  },
+  "toronto_1881_municipalities": {
+   "york": "municipality",
+   "etobicoke": "municipality",
+   "toronto": "municipality",
+   "parkdale": "municipality",
+   "scarborough": "municipality",
+   "yorkville": "municipality",
+   "brockton": "municipality"
+  },
+  "toronto_1881_subunit": {
+   "torwardstgeorge": "ward",
+   "torwardstandrew": "ward",
+   "parkdale": "municipality",
+   "brockton": "municipality",
+   "yorke": "municipalitypart",
+   "etobicoke": "municipality",
+   "torwardstlawrence": "ward",
+   "torwardstpatrick": "ward",
+   "yorkw": "municipalitypart",
+   "scarborough": "municipality",
+   "torwardstjames": "ward",
+   "yorkville": "municipality",
+   "torwardstthomas": "ward",
+   "torwardstdavid": "ward",
+   "torwardstjohn": "ward",
+   "torwardststephen": "ward"
   },
   "toronto_1911_subunit": {
    "mimico": "municipality",
    "york": "municipality",
    "northtoronto": "municipality",
-   "torontoys": "fedpart",
+   "weston": "municipality",
+   "torontotc": "fed",
+   "torontots": "fed",
+   "scarborough": "municipality",
    "torontotn": "fed",
    "torontote": "fed",
    "torontotw": "fed",
    "etobicoke": "municipality",
-   "weston": "municipality",
-   "torontotc": "fed",
-   "torontots": "fed",
-   "scarborough": "municipality"
-  },
-  "toronto_1891_municipalities": {
-   "scarborough": "municipality",
-   "toronto": "municipality",
-   "etobicoke": "municipality",
-   "weston": "municipality",
-   "york": "municipality"
-  },
-  "toronto_1891_subunit": {
-   "torwardstlawrence": "ward",
-   "torwardstthomas": "ward",
-   "torwardstjames": "ward",
-   "yorke": "municipalitypart",
-   "torwardstpatrick": "ward",
-   "yorkw": "municipalitypart",
-   "torwardstdavid": "ward",
-   "torwardstalban": "ward",
-   "torwardstandrew": "ward",
-   "etobicoke": "municipality",
-   "torwardstpaulstmatthew": "ward",
-   "torwardstmarkpt": "wardpart",
-   "torwardstgeorge": "ward",
-   "torwardstjohn": "ward",
-   "weston": "municipality",
-   "scarborough": "municipality",
-   "torwardststephenstmarkpt": "wardpart"
-  },
-  "toronto_1881_subunit": {
-   "torwardstandrew": "ward",
-   "torwardstthomas": "ward",
-   "torwardstpatrick": "ward",
-   "yorkw": "municipalitypart",
-   "torwardstgeorge": "ward",
-   "torwardstdavid": "ward",
-   "torwardstjohn": "ward",
-   "torwardststephen": "ward",
-   "scarborough": "municipality",
-   "torwardstjames": "ward",
-   "yorkville": "municipality",
-   "etobicoke": "municipality",
-   "parkdale": "municipality",
-   "torwardstlawrence": "ward",
-   "brockton": "municipality",
-   "yorke": "municipalitypart"
-  },
-  "toronto_1871_municipalities": {
-   "toronto": "municipality",
-   "scarborough": "municipality",
-   "etobicoke": "municipality",
-   "york": "municipality",
-   "yorkville": "municipality"
-  },
-  "toronto_1851_subunit": {
-   "etobicoke": "municipality",
-   "torhouseofindustry": "institutions",
-   "torlunaticasylum": "institutions",
-   "torucc": "institutions",
-   "torlyinginhospital": "institutions",
-   "torjail": "institutions",
-   "tordispensary": "institutions",
-   "torwardstandrew": "ward",
-   "torwardstpatrick": "ward",
-   "toruniversity": "institutions",
-   "torwardstdavid": "ward",
-   "torliberties": "ward",
-   "torwardstjames": "ward",
-   "torwardstlawrence": "ward",
-   "scarborough": "municipality",
-   "torwardstgeorge": "ward",
-   "tormaternityhospital": "institutions",
-   "york": "municipality",
-   "torhospital": "institutions"
-  },
-  "toronto_1911_municipalities": {
-   "toronto": "municipality",
-   "scarborough": "municipality",
-   "mimico": "municipality",
-   "york": "municipality",
-   "northtoronto": "municipality",
-   "etobicoke": "municipality",
-   "weston": "municipality"
-  },
-  "toronto_1911_fed": {
-   "torontosouth": "fed",
-   "torontowest": "fed",
-   "torontoeast": "fed",
-   "yorksouth": "fed",
-   "yorkcentre": "fed",
-   "torontocentre": "fed",
-   "torontonorth": "fed"
-  },
-  "toronto_1901_subunit": {
-   "weston": "municipality",
-   "yorkye": "municipalitypart",
-   "torward2te": "wardpart",
-   "torward2ye": "wardpart",
-   "torward3yw": "wardpart",
-   "torward4tw": "wardpart",
-   "scarborough": "municipality",
-   "torward3ye": "wardpart",
-   "torward4ye": "wardpart",
-   "northtorontoyw": "municipality",
-   "northtorontoye": "municipalitypart",
-   "torward3te": "wardpart",
-   "yorkyw": "municipalitypart",
-   "torward5yw": "wardpart",
-   "torward1ye": "wardpart",
-   "torward3tc": "wardpart",
-   "torward6tw": "wardpart",
-   "torward1te": "wardpart",
-   "torward3tw": "wardpart",
-   "torward6yw": "wardpart",
-   "easttoronto": "municipality",
-   "etobicoke": "municipality",
-   "torontojunction": "municipality",
-   "torward4yw": "wardpart",
-   "torward5tw": "wardpart"
-  },
-  "toronto_1881_municipalities": {
-   "brockton": "municipality",
-   "toronto": "municipality",
-   "parkdale": "municipality",
-   "scarborough": "municipality",
-   "york": "municipality",
-   "yorkville": "municipality",
-   "etobicoke": "municipality"
-  },
-  "toronto_1871_subunit": {
-   "yorkw": "municipalitypart",
-   "etobicoke": "municipality",
-   "torwardstjames": "ward",
-   "torwardstpatrick": "ward",
-   "torwardstgeorge": "ward",
-   "torwardstjohn": "ward",
-   "torwardstlawrence": "ward",
-   "yorke": "municipalitypart",
-   "scarborough": "municipality",
-   "torwardstdavid": "ward",
-   "yorkville": "municipality",
-   "torwardstandrew": "ward"
-  },
-  "toronto_1861_municipalities": {
-   "scarborough": "municipality",
-   "york": "municipality",
-   "etobicoke": "municipality",
-   "yorkville": "municipality",
-   "toronto": "municipality"
-  },
-  "toronto_1861_subunit": {
-   "torwardstandrew": "ward",
-   "torwardstpatrick": "ward",
-   "torwardstjohn": "ward",
-   "yorkville": "municipality",
-   "torwardstgeorge": "ward",
-   "torinstitutions": "institutions",
-   "york": "municipality",
-   "torwardstdavid": "ward",
-   "scarborough": "municipality",
-   "torwardstjames": "ward",
-   "torwardstlawrence": "ward",
-   "etobicoke": "municipality"
-  },
-  "toronto_1891_fed": {
-   "torontowest": "fed",
-   "torontoeast": "fed",
-   "yorkwest": "fed",
-   "torontocentre": "fed",
-   "yorkeast": "fed"
-  },
-  "toronto_1871_fed": {
-   "torontowest": "fed",
-   "torontoeast": "fed",
-   "yorkeast": "fed",
-   "yorkwest": "fed"
-  },
-  "toronto_1921_municipalities": {
-   "york": "municipality",
-   "leaside": "municipality",
-   "mimico": "municipality",
-   "newtoronto": "municipality",
-   "weston": "municipality",
-   "toronto": "municipality",
-   "etobicoke": "municipality",
-   "scarborough": "municipality"
-  },
-  "toronto_1941_municipalities": {
-   "mimico": "municipality",
-   "etobicoke": "municipality",
-   "york": "municipality",
-   "weston": "municipality",
-   "newtoronto": "municipality",
-   "eastyork": "municipality",
-   "foresthill": "municipality",
-   "northyork": "municipality",
-   "longbranch": "municipality",
-   "swansea": "municipality",
-   "scarborough": "municipality",
-   "toronto": "municipality",
-   "leaside": "municipality"
+   "torontoys": "fedpart"
   },
   "toronto_1901_municipalities": {
-   "etobicoke": "municipality",
-   "weston": "municipality",
-   "torontojunction": "municipality",
-   "york": "municipality",
    "scarborough": "municipality",
    "northtoronto": "municipality",
+   "easttoronto": "municipality",
    "toronto": "municipality",
-   "easttoronto": "municipality"
-  },
-  "toronto_1881_fed": {
-   "toronto": "municipality",
-   "yorkeast": "fed",
-   "yorkwest": "fed"
-  },
-  "toronto_1851_municipalities": {
    "etobicoke": "municipality",
+   "torontojunction": "municipality",
+   "york": "municipality",
+   "weston": "municipality"
+  },
+  "toronto_1871_fed": {
+   "yorkwest": "fed",
+   "torontowest": "fed",
+   "torontoeast": "fed",
+   "yorkeast": "fed"
+  },
+  "toronto_1861_municipalities": {
+   "yorkville": "municipality",
    "toronto": "municipality",
    "york": "municipality",
+   "etobicoke": "municipality",
    "scarborough": "municipality"
+  },
+  "toronto_1911_fed": {
+   "yorkcentre": "fed",
+   "torontonorth": "fed",
+   "torontocentre": "fed",
+   "torontoeast": "fed",
+   "torontosouth": "fed",
+   "torontowest": "fed",
+   "yorksouth": "fed"
   },
   "toronto_1861_city_county": {
    "toronto": "municipality",
    "yorkcounty": "county"
+  },
+  "toronto_1891_fed": {
+   "yorkeast": "fed",
+   "torontowest": "fed",
+   "torontoeast": "fed",
+   "torontocentre": "fed",
+   "yorkwest": "fed"
+  }
+ },
+ "groupNotes": {
+  "Ethnic origin (Multiple Response)": {
+   "British Isles origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Yugoslav, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Caribbean origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Latin/Central/South American, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "South Asian origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "West Indian, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Bantu, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Black, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Scandinavian, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Slavic, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Arab, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Arab, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "East and Southeast Asian origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other European origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other European origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other North American origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Pacific Islands origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Polynesian, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "West Central Asian and Middle Eastern origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "African (Black), n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Central and West African origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Eastern European origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "North African origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other African origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other African origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other Asian origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other Asian origins n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other North American origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Southern European origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Southern and East African origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Western European origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "African, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "African, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Akan, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Anishinaabe, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Asian, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Asian, n.o.s. (2021 classification)": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Blackfoot, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Caucasian (White), n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Celtic, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Central or West African, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Christian, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Congolese, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Cree, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Czechoslovakian, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Dene, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "East or Southeast Asian, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Eastern European, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "European, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "European, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "First Nations (North American Indian), n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "French, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Guinean, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Hispanic, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Innu/Montagnais, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Inuit, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Iroquois (Haudenosaunee), n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Latin, Central or South American, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Maghrebi, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Mi'kmaq, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "North African, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "North American Indigenous, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "North American, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Northern European, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Other North American provincial or regional groups": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "South Asian, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Southern or East African, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "West Indian, n.o.s. (2021 classification)": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "West or Central Asian or Middle Eastern, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Western European, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   }
+  },
+  "Ethnic origin (Single Response)": {
+   "Unspecified": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Other Single Origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other British Origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other European origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other Asian Origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "West Indian, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "British Isles origins, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Native To Canada, Not Of French Origin": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Not Stated": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other / Not Stated": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other Asian origins": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Yugoslav, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   }
+  },
+  "Language - First Language (Mother Tongue)": {
+   "Other languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Serbo-Croatian (answered as such)": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Chinese n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Cree n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Indo-Iranian languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Niger-Congo languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Semitic languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Sign languages n.i.e": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Slavic languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Aboriginal languages n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Algonquian languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Athabaskan languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Austro-Asiatic languages n.i.e": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Austronesian languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Berber languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Celtic languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Chinese languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Creole languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Creole n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Cushitic languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Dravidian languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Germanic languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Inuit languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Iroquoian languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Italic (Romance) languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Nilo-Saharan languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Salish languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Sino-Tibetan languages, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Siouan languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Slavey n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Tai-Kadai languages n.i.e": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Tibeto-Burman languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Turkic languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Wakashan languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Aboriginal languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Africa n.o.s": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "African languages": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Afro-Asiatic languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Aramaic, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Bantu n.i.e": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Bisaya, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Indo-Aryan languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Indo-European languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Iranian languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Karenic languages, n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Low German, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Malagasy n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Ojibway, n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Oriya n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Other languages": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Persian (Farsi), n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Tutchone languages n.o.s.": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Uralic languages n.i.e.": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   }
+  },
+  "Religion": {
+   "Other": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "None Given": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Protestant, no denomination given": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Christian, no denomination given": {
+    "type": "unspecified",
+    "note": "People who gave this answer without more detail. How much detail the census asked for changed over time, so this count is not comparable across years."
+   },
+   "Other Christian": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Other Eastern Non-Christian": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Methodists - Other": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Protestant n.i.e": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Orthodox n.i.e": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   },
+   "Presbyterian - Other": {
+    "type": "other",
+    "note": "Other holds whatever that census did not list on its own, and the list changed from census to census, so Other covers different groups in different years. A change in Other over time can reflect the census's list as much as the population."
+   }
+  }
+ },
+ "groupParts": {
+  "Ethnic origin (Single Response)": {
+   "Asian origins": {
+    "1921": "Other Asian Origins + Chinese Or Japanese + Syrian",
+    "1931": "Other Asian Origins + Chinese Or Japanese",
+    "1941": "Other Asian Origins + Chinese"
+   }
+  },
+  "Language - First Language (Mother Tongue)": {
+   "Baltic languages": {
+    "1961": "Latvian + Lithuanian",
+    "1971": "Latvian + Lithuanian",
+    "1996": "Latvian + Lithuanian",
+    "2001": "Latvian + Lithuanian",
+    "2006": "Latvian + Lithuanian"
+   },
+   "Scandinavian languages": {
+    "1961": "Danish + Icelandic + Norwegian + Swedish",
+    "1971": "Danish + Icelandic + Norwegian + Swedish",
+    "2016": "Danish + Icelandic + Norwegian + Swedish"
+   },
+   "Uralic languages": {
+    "1961": "Estonian + Finnish + Hungarian",
+    "1971": "Estonian + Finnish + Hungarian",
+    "1996": "Estonian + Finnish + Hungarian",
+    "2001": "Estonian + Finnish + Hungarian",
+    "2006": "Estonian + Finnish + Hungarian",
+    "2011": "Estonian + Finnish + Hungarian"
+   },
+   "Iranian languages": {
+    "1996": "Persian (Farsi) + Kurdish + Pashto",
+    "2001": "Persian (Farsi) + Kurdish + Pashto",
+    "2006": "Persian (Farsi) + Kurdish + Pashto"
+   },
+   "Chinese languages": {
+    "2001": "Cantonese + Hakka + Mandarin + Chinese n.o.s.",
+    "2006": "Cantonese + Mandarin + Taiwanese + Chinese n.o.s.",
+    "2011": "Cantonese + Fukien + Hakka + Mandarin + Taiwanese + Wu (Shanghainese) + Chinese n.o.s."
+   },
+   "Eastern Algonquian languages": {
+    "2006": "Malecite + Mi'kmaq"
+   },
+   "Ojibway-Potawatomi languages": {
+    "2006": "Algonquin + Oji-Cree + Ojibway"
+   },
+   "Cree-Montagnais languages": {
+    "2011": "Atikamekw + Montagnais (Innu) + Cree n.o.s."
+   },
+   "Semitic languages": {
+    "2011": "Semitic languages n.i.e. + Amharic + Arabic + Hebrew + Maltese + Tigrigna"
+   },
+   "Slavic languages": {
+    "2011": "Slavic languages n.i.e. + Bosnian + Bulgarian + Croatian + Czech + Macedonian + Polish + Russian + Serbo-Croatian + Serbian + Slovak + Slovene (Slovenian) + Ukrainian"
+   },
+   "Indo-Iranian languages": {
+    "2011": "Indo-Iranian languages n.i.e. + Bengali + Gujarati + Hindi + Marathi + Nepali + Punjabi (Panjabi) + Sindhi + Sinhala (Sinhalese) + Urdu + Iranian languages"
+   },
+   "Sign languages": {
+    "2011": "Sign languages n.i.e"
+   },
+   "Sino-Tibetan languages": {
+    "2011": "Sino-Tibetan languages, n.i.e. + Cantonese + Fukien + Hakka + Mandarin + Taiwanese + Wu (Shanghainese) + Chinese n.o.s. + Burmese + Tibetan"
+   }
+  },
+  "Religion": {
+   "Methodist": {
+    "1851": "Methodists - Other + Methodists - Episcopal + Methodists - New Connection Methodist + Methodists - Wesleyan Methodist",
+    "1861": "Methodists - Other + Methodists - Episcopal + Methodists - New Connection Methodist + Methodists - Wesleyan Methodist"
+   },
+   "Presbyterian": {
+    "1851": "Church of Scotland - Free + Church of Scotland + Presbyterian - Other",
+    "1861": "Presbyterian - United + Church of Scotland - Established + Church of Scotland - Free"
+   },
+   "Christian Orthodox": {
+    "1871": "Greek Orthodox",
+    "1901": "Greek Orthodox",
+    "1911": "Greek Orthodox",
+    "1921": "Greek Orthodox",
+    "1931": "Greek Orthodox",
+    "1941": "Greek Orthodox",
+    "1951": "Greek Orthodox",
+    "1961": "Greek Orthodox",
+    "1971": "Greek Orthodox",
+    "2001": "Orthodox n.i.e + Greek Orthodox + Serbian Orthodox + Ukrainian Orthodox"
+   },
+   "Catholic": {
+    "1951": "Catholic + Roman Catholic + Ukrainian Catholic",
+    "1961": "Roman Catholic + Ukrainian Catholic",
+    "1971": "Roman Catholic + Ukrainian Catholic",
+    "2001": "Roman Catholic + Ukrainian Catholic"
+   }
   }
  }
 }

@@ -3,6 +3,9 @@
 Usage:
     python scripts/build_data.py /path/to/_deliverables
 
+Needs _deliverables/data/concordance/ (toronto_heritage _code/08) for the cross-year
+groups of religion, ethnic origin and mother tongue.
+
 Requires: duckdb (pip install duckdb)
 
 Outputs (in public/data/):
@@ -58,6 +61,95 @@ con.execute(
     """
 )
 
+# Religion, ethnic origin and mother tongue: replace census categories with the
+# cross-year groups of the concordance (toronto_heritage _code/08), so that a group
+# keeps one name and code in every census. A group is either a category the census
+# reported or the sum of its parts (Catholic = Roman + Ukrainian Catholic in 1961).
+cdir = deliv / "data" / "concordance"
+con.execute(
+    f"""
+    CREATE TABLE conc AS
+    SELECT theme, CAST("time" AS SMALLINT) AS yr, t_code, "group" AS g
+    FROM read_csv('{cdir / "concordance.tsv"}', delim='\t', header=true, all_varchar=true, quote='')
+    WHERE links = 'TRUE'
+    """
+)
+con.execute(
+    f"""
+    CREATE TABLE gy AS
+    SELECT theme, CAST("time" AS SMALLINT) AS yr, "group" AS g, group_name,
+           NULLIF(parent_group, '') AS parent, detail = 'TRUE' AS leaf, NULLIF(parts, '') AS parts
+    FROM read_csv('{cdir / "group_years.tsv"}', delim='\t', header=true, all_varchar=true, quote='')
+    """
+)
+# Depth of each group in its year's tree (1 = top).
+con.execute(
+    """
+    CREATE TABLE gdepth AS
+    WITH RECURSIVE r(theme, yr, g, parent, depth) AS (
+        SELECT theme, yr, g, parent, 1 FROM gy WHERE parent IS NULL
+        UNION ALL
+        SELECT c.theme, c.yr, c.g, c.parent, r.depth + 1
+        FROM gy c JOIN r ON c.theme = r.theme AND c.yr = r.yr AND c.parent = r.g
+    )
+    SELECT theme, yr, g, min(depth) AS depth FROM r GROUP BY ALL
+    """
+)
+grouped_themes = [t for (t,) in con.execute("SELECT DISTINCT theme FROM conc").fetchall()]
+con.execute("ALTER TABLE d ADD COLUMN leaf BOOLEAN")
+con.execute(
+    """
+    CREATE TABLE grouped AS
+    WITH v AS (
+        SELECT d.yr, d.b, d.theme, d.geosid, c.g,
+               string_agg(DISTINCT d.var, ' / ') AS var,
+               sum(d.val) AS val
+        FROM d JOIN conc c ON d.theme = c.theme AND d.yr = c.yr AND d.t_code = c.t_code
+        GROUP BY ALL
+    ),
+    tot AS (
+        SELECT yr, b, theme, geosid, any_value(t_code) AS tot_code, sum(val) AS total
+        FROM d WHERE t_level = 0 GROUP BY ALL
+    )
+    SELECT v.yr, v.b, v.theme, v.geosid, v.var,
+           gy.group_name AS t_name, v.g AS t_code,
+           CAST(coalesce(gdepth.depth, 1) AS TINYINT) AS t_level,
+           coalesce(gy.parent, tot.tot_code) AS t_denom,
+           v.val,
+           CAST(v.val / NULLIF(tot.total, 0) AS FLOAT) AS pct,
+           CAST(v.val / NULLIF(sum(v.val) OVER (PARTITION BY v.yr, v.b, v.theme, v.g), 0) AS FLOAT) AS pct_city,
+           gy.leaf
+    FROM v
+    JOIN gy ON gy.theme = v.theme AND gy.yr = v.yr AND gy.g = v.g
+    LEFT JOIN gdepth ON gdepth.theme = v.theme AND gdepth.yr = v.yr AND gdepth.g = v.g
+    LEFT JOIN tot ON tot.yr = v.yr AND tot.b = v.b AND tot.theme = v.theme AND tot.geosid = v.geosid
+    """
+)
+ph = ",".join("?" * len(grouped_themes))
+con.execute(f"DELETE FROM d WHERE theme IN ({ph}) AND t_level >= 1", grouped_themes)
+con.execute(
+    """
+    INSERT INTO d (yr, b, theme, geosid, var, t_name, t_code, t_level, t_denom, val, pct, pct_city, leaf)
+    SELECT yr, b, theme, geosid, var, t_name, t_code, t_level, t_denom, val, pct, pct_city, leaf FROM grouped
+    """
+)
+
+# Reader notes: what "Other" and "not specified" hold, and how summed groups are built.
+group_notes = {}
+for theme, name, rtype, note in con.execute(
+    f"""
+    SELECT theme, group_name, NULLIF(residual_type, ''), NULLIF(reader_note, '')
+    FROM read_csv('{cdir / "groups.tsv"}', delim='\t', header=true, all_varchar=true, quote='')
+    WHERE residual_type <> ''
+    """
+).fetchall():
+    group_notes.setdefault(theme, {})[name] = {"type": rtype, "note": note}
+group_parts = {}
+for theme, yr, name, parts in con.execute(
+    "SELECT theme, yr, group_name, parts FROM gy WHERE parts IS NOT NULL"
+).fetchall():
+    group_parts.setdefault(theme, {}).setdefault(name, {})[str(yr)] = parts
+
 # Main table, sorted so that the browser can prune row groups by geography set + theme.
 con.execute(
     f"""
@@ -73,7 +165,7 @@ con.execute(
     COPY (
         WITH s AS (
             SELECT yr, b, theme, t_name, t_code, t_level, t_denom,
-                   any_value(var) AS var,
+                   any_value(var) AS var, bool_or(leaf) AS leaf,
                    sum(val) AS val, count(*) AS n_units
             FROM d GROUP BY ALL
         ),
@@ -127,7 +219,7 @@ for b, geosid, ut in con.execute(
 ).fetchall():
     unittypes.setdefault(b, {})[geosid] = ut
 
-meta = {"years": years, "unittypes": unittypes}
+meta = {"years": years, "unittypes": unittypes, "groupNotes": group_notes, "groupParts": group_parts}
 (out / "meta.json").write_text(json.dumps(meta, indent=1))
 
 for f in ["census.parquet", "citywide.parquet", "meta.json"]:

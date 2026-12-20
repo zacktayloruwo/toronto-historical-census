@@ -1,8 +1,15 @@
 // Single-series line chart of a citywide value over census years, with hover tooltip.
 // points: [{ year, v }] where v === undefined means "topic not asked", null means "group not listed".
-const NS = 'http://www.w3.org/2000/svg';
+import { calm, tween } from './motion.js';
 
-export function renderTrend(el, points, { year, format, onPick }) {
+const NS = 'http://www.w3.org/2000/svg';
+let last = { key: null, year: null };
+
+export function renderTrend(el, points, { year, format, onPick, key = '' }) {
+  // a new series draws itself in; the same series with a new year glides its marker
+  const fresh = key !== last.key;
+  const glideFrom = !fresh && last.year !== year ? last.year : null;
+  last = { key, year };
   const W = el.clientWidth || 340;
   const H = 150;
   const m = { l: 46, r: 12, t: 10, b: 22 };
@@ -51,9 +58,28 @@ export function renderTrend(el, points, { year, format, onPick }) {
   flush();
 
   // current-year marker
-  add('line', { x1: x(year), x2: x(year), y1: m.t, y2: H - m.b, class: 'cur' });
+  const cur = add('line', { x1: x(year), x2: x(year), y1: m.t, y2: H - m.b, class: 'cur' });
+  let on = null;
   for (const p of pts) {
-    add('circle', { cx: x(p.year), cy: y(p.v), r: p.year === year ? 5 : 3, class: p.year === year ? 'dot on' : 'dot' });
+    const c = add('circle', { cx: x(p.year), cy: y(p.v), r: p.year === year ? 5 : 3, class: p.year === year ? 'dot on' : 'dot' });
+    if (p.year === year) on = c;
+  }
+  if (!calm() && fresh) {
+    for (const path of svg.querySelectorAll('.line')) {
+      const len = path.getTotalLength();
+      path.animate([{ strokeDasharray: `${len}`, strokeDashoffset: `${len}` }, { strokeDasharray: `${len}`, strokeDashoffset: '0' }],
+        { duration: 700, easing: 'cubic-bezier(0.3, 0.6, 0.2, 1)' });
+    }
+    svg.querySelectorAll('.dot:not(.hover)').forEach((d, i, all) => d.animate([{ opacity: 0 }, { opacity: 1 }],
+      { duration: 200, delay: 250 + (450 * i) / all.length, fill: 'backwards' }));
+  } else if (glideFrom != null) {
+    const from = pts.find((p) => p.year === glideFrom);
+    tween(x(glideFrom), x(year), 320, (v) => { cur.setAttribute('x1', v); cur.setAttribute('x2', v); });
+    if (on && from) {
+      const [fx, fy] = [x(from.year), y(from.v)];
+      const [tx, ty] = [+on.getAttribute('cx'), +on.getAttribute('cy')];
+      tween(0, 1, 320, (t) => { on.setAttribute('cx', fx + (tx - fx) * t); on.setAttribute('cy', fy + (ty - fy) * t); });
+    }
   }
 
   // hover layer

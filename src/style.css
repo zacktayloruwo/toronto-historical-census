@@ -45,7 +45,18 @@ a:hover { color: var(--red); }
 .no, .maplibregl-ctrl-group button {
   transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, text-decoration-color 0.15s, padding 0.15s;
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* ---------- motion: short, eased, no bounce ---------- */
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes yr-fwd { from { opacity: 0; transform: translateY(0.28em); } to { opacity: 1; transform: none; } }
+@keyframes yr-back { from { opacity: 0; transform: translateY(-0.28em); } to { opacity: 1; transform: none; } }
+.year-big.yr-fwd { animation: yr-fwd 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.year-big.yr-back { animation: yr-back 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes card-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.story-card:not([hidden]) { animation: card-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.tooltip:not([hidden]), .trend-tip:not([hidden]) { animation: tip-in 0.14s ease-out both; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 /* lettering, as on the map */
 .eyebrow, .lg-h {
@@ -82,6 +93,29 @@ a:hover { color: var(--red); }
 .map { flex: 1; min-height: 320px; background: var(--paper); }
 
 /* ---------- stories ---------- */
+/* the heading folds the list; the body eases open on a grid row, then the stories drop in one after another */
+.stories-h { margin-bottom: 0; }
+.stories-toggle {
+  display: inline-flex; align-items: center; gap: 0.55em; padding: 4px 0; margin: -4px 0;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
+}
+.stories-toggle:hover { color: var(--red); }
+.stories-count { color: var(--red); letter-spacing: 0.05em; }
+.chev {
+  width: 7px; height: 7px; border-right: 1.3px solid currentColor; border-bottom: 1.3px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.stories-toggle[aria-expanded='false'] .chev { transform: translateY(1px) rotate(-45deg); }
+.stories-body {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s;
+}
+.stories-body.open { grid-template-rows: 1fr; opacity: 1; }
+.stories-inner { overflow: hidden; min-height: 0; }
+.stories-inner > :first-child { margin-top: 0.55rem; }
+.stories-body.instant, .stories-body.instant * { transition: none !important; animation: none !important; }
+@keyframes story-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.stories-body.opening .story-btn { animation: story-in 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(60ms + var(--i, 0) * 45ms); }
 .story-list { display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
 .story-btn {
   display: inline-flex; align-items: center; gap: 0.6rem;
@@ -192,6 +226,8 @@ select {
 }
 select:focus { outline: none; border-bottom-color: var(--red); }
 #cat-original { margin: 0.4rem 0 0; font-style: italic; }
+#cat-original:empty { display: none; }
+.cat-note { margin: 0.5rem 0 0; padding: 0.45rem 0.6rem; border-left: 3px solid var(--red); background: rgba(0, 0, 0, 0.035); line-height: 1.4; }
 .metric-toggle { margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; }
 .metric-toggle .field-lbl { width: 100%; }
 .seg {
@@ -245,6 +281,7 @@ select:focus { outline: none; border-bottom-color: var(--red); }
 .terms-note { margin-top: 2rem; font-style: italic; color: var(--ink-soft); }
 
 /* ---------- map lettering ---------- */
+.map-ghost { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .map-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; transition: opacity 0.25s; }
 .map-labels.wait { opacity: 0; transition: none; }
 .lab {
@@ -351,6 +388,8 @@ select:focus { outline: none; border-bottom-color: var(--red); }
 .timeline .tick { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; pointer-events: none; }
 .timeline .past .tick { fill: var(--ink); }
 .timeline .now .tick { fill: var(--red); stroke: var(--red); }
+@keyframes tick-pop { from { transform: scale(0.55); } to { transform: none; } }
+.timeline .tick.pop { transform-box: fill-box; transform-origin: center; animation: tick-pop 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .timeline .now .count { stroke: var(--red); opacity: 0.6; }
 .timeline .yr:hover .tick { fill: var(--red); stroke: var(--red); }
 .timeline .off .tick { stroke-dasharray: 2 2; opacity: 0.45; }

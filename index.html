@@ -42,7 +42,13 @@
           <button id="about-btn" class="link-btn" type="button">About the data</button>
         </header>
         <section class="stories" aria-label="Guided stories">
-          <h2 class="eyebrow">Stories</h2>
+          <h2 class="eyebrow stories-h">
+            <button id="stories-toggle" class="stories-toggle" type="button" aria-expanded="true" aria-controls="stories-body">
+              Stories <span class="stories-count">4</span><span class="chev" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div id="stories-body" class="stories-body open">
+          <div class="stories-inner">
           <div id="story-list" class="story-list"></div>
           <div id="story-card" class="story-card" hidden>
             <div class="story-head">
@@ -55,6 +61,8 @@
               <span id="story-progress" class="story-progress"></span>
               <button id="story-next" type="button" class="primary">Next →</button>
             </div>
+          </div>
+          </div>
           </div>
         </section>
 
@@ -83,6 +91,7 @@
               <select id="cat-select"></select>
             </label>
             <p id="cat-original" class="muted small"></p>
+            <p id="cat-note" class="cat-note small" hidden></p>
             <div class="metric-toggle" id="metric-toggle" role="radiogroup"></div>
           </div>
           <div class="chart-block">
