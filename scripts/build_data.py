@@ -72,7 +72,7 @@ birth_prefix = re.compile(
     r"British Possessions|United Kingdom) - "
 )
 # residuals and bare regions keep their continent: "Europe - Other", "Europe - Southern"
-birth_residual = re.compile(r"^(other|total|all other|unknown)\b|^(eastern|western|northern|southern|central)( and [\w ]+)?$", re.I)
+birth_residual = re.compile(r"^(other|total|all other|unknown)\b|^(eastern|western|northern|southern|central|east|west|north|south)( and [\w ]+)?$", re.I)
 birth_names = {
     "imb_amerusa_": "United States",
     "imb_amercari": "Caribbean (West Indies)",
