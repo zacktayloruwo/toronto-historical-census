@@ -622,12 +622,17 @@ async function renderUnitCard() {
 }
 
 // ----- timeline -----
-function renderTimelineNow() {
+/** Whether the year has data for what is on screen (in people mode, the chosen topic). */
+function hasData(y) {
   const topic = state.mode === 'people' ? topicById[state.topic] : null;
+  return !topic || setsFor(y).some((s) => topicThemesIn(s, topic).length);
+}
+
+function renderTimelineNow() {
   const items = YEARS.map((y) => ({
     year: y,
     units: finestSet(y).units,
-    available: !topic || setsFor(y).some((s) => topicThemesIn(s, topic).length),
+    available: hasData(y),
   }));
   renderTimeline($('timeline'), items, state.year, (y) => { exitStoryIfActive(); setYear(y); });
 }
@@ -765,8 +770,12 @@ function startPlay() {
   $('play-btn').textContent = '❚❚';
   $('play-btn').setAttribute('aria-label', 'Pause');
   const step = () => {
+    // the next year with data for what is shown, going back to the start after the last
     const i = YEARS.indexOf(state.year);
-    setYear(i >= YEARS.length - 1 ? YEARS[0] : YEARS[i + 1]);
+    const order = [...YEARS.slice(i + 1), ...YEARS.slice(0, i + 1)];
+    const next = order.find(hasData);
+    if (next == null) return stopPlay();
+    setYear(next);
   };
   step();
   playTimer = setInterval(step, 1800);
