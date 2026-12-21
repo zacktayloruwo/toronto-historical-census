@@ -581,37 +581,62 @@ async function renderTrendNow() {
 }
 
 // ----- unit card -----
+// With an area picked: that area's facts and its largest groups. With none picked (people
+// mode): the largest groups in the whole city. Each bar picks its group for the map.
 async function renderUnitCard() {
   const card = $('unit-card');
   const id = state.selected;
-  if (!id || !currentSet) { card.hidden = true; return; }
-  const geo = await loadGeo(currentSet.id);
-  const f = geo.features.find((x) => x.properties.geosid === id);
-  if (!f) { card.hidden = true; return; }
-  const name = displayName(currentSet, f.properties);
-  const ut = meta.unittypes[currentSet.id]?.[id];
-  const pop = (await q(`SELECT val FROM census WHERE b = ? AND geosid = ? AND theme = 'Population' AND t_level = 0`, currentSet.id, id))[0]?.val;
-  let html = `<div class="unit-head"><h3>${escapeHtml(name)}</h3><button class="icon-btn" id="unit-close" aria-label="Close">×</button></div>
-    <p class="muted small">${UNIT_TYPE_LABELS[ut] || 'census tract'} · ${fmtNum(f.properties.area_km2, 1)} km² · ${pop != null ? fmtNum(pop) + ' people' : 'population not reported'}</p>`;
-
   const topic = topicById[state.topic];
-  if (state.mode === 'people' && !topic.special && state.cat) {
-    const top = await q(
-      `SELECT t_name, val, pct FROM census WHERE b = ? AND theme = ? AND geosid = ? AND (leaf OR (leaf IS NULL AND t_level = 1)) AND val > 0 ORDER BY val DESC LIMIT 8`,
-      currentSet.id, state.cat.theme, id,
-    );
-    if (top.length) {
-      const max = Math.max(...top.map((r) => r.pct || 0));
-      const base = shareBase(state.cat.theme, +state.year);
-      html += `<h4 class="eyebrow">Largest groups here (${topic.label.toLowerCase()}${base === 'everyone' ? '' : `, % of ${base}`})</h4><ul class="bars">` +
-        top.map((r) => `<li class="${r.t_name === state.cat.t_name ? 'hl' : ''}"><span class="bar-lbl">${escapeHtml(r.t_name)}</span><span class="bar-track"><span class="bar" style="width:${max ? (100 * (r.pct || 0)) / max : 0}%"></span></span><span class="bar-val">${fmtPct(r.pct)}</span></li>`).join('') +
-        `</ul>`;
+  const showGroups = state.mode === 'people' && !topic.special && state.cat;
+  if (!currentSet || (!id && !showGroups)) { card.hidden = true; return; }
+  let html, top;
+  const base = showGroups ? shareBase(state.cat.theme, +state.year) : null;
+  const of = base && base !== 'everyone' ? `, % of ${base}` : '';
+  if (id) {
+    const geo = await loadGeo(currentSet.id);
+    const f = geo.features.find((x) => x.properties.geosid === id);
+    if (!f) { card.hidden = true; return; }
+    const name = displayName(currentSet, f.properties);
+    const ut = meta.unittypes[currentSet.id]?.[id];
+    const pop = (await q(`SELECT val FROM census WHERE b = ? AND geosid = ? AND theme = 'Population' AND t_level = 0`, currentSet.id, id))[0]?.val;
+    html = `<div class="unit-head"><h3>${escapeHtml(name)}</h3><button class="icon-btn" id="unit-close" aria-label="Close">×</button></div>
+    <p class="muted small">${UNIT_TYPE_LABELS[ut] || 'census tract'} · ${fmtNum(f.properties.area_km2, 1)} km² · ${pop != null ? fmtNum(pop) + ' people' : 'population not reported'}</p>`;
+    if (showGroups) {
+      top = await q(
+        `SELECT t_name, val, pct FROM census WHERE b = ? AND theme = ? AND geosid = ? AND (leaf OR (leaf IS NULL AND t_level = 1)) AND val > 0 ORDER BY val DESC LIMIT 8`,
+        currentSet.id, state.cat.theme, id,
+      );
+      html += `<h4 class="eyebrow">Largest groups here (${topic.label.toLowerCase()}${of})</h4>`;
     }
+  } else {
+    top = await q(
+      `SELECT t_name, val, pct FROM cw WHERE b = ? AND theme = ? AND (leaf OR (leaf IS NULL AND t_level = 1)) AND val > 0 ORDER BY val DESC LIMIT 8`,
+      currentSet.id, state.cat.theme,
+    );
+    html = `<div class="unit-head"><h3>Whole city, ${state.year}</h3></div>
+    <p class="muted small">Pick an area on the map to see its own groups.</p>
+    <h4 class="eyebrow">Largest groups (${topic.label.toLowerCase()}${of})</h4>`;
   }
+  if (top?.length) {
+    const max = Math.max(...top.map((r) => r.pct || 0));
+    html += `<ul class="bars">` +
+      top.map((r) => {
+        const on = r.t_name === state.cat.t_name;
+        return `<li class="${on ? 'hl' : ''}"><button type="button" class="bar-row" data-name="${escapeHtml(r.t_name)}" aria-pressed="${on}" title="Show ${escapeHtml(r.t_name)} on the map"><span class="bar-lbl">${escapeHtml(r.t_name)}</span><span class="bar-track"><span class="bar" style="width:${max ? (100 * (r.pct || 0)) / max : 0}%"></span></span><span class="bar-val">${fmtPct(r.pct)}</span></button></li>`;
+      }).join('') + `</ul>`;
+  } else if (showGroups) html += `<p class="muted small">No groups reported.</p>`;
   const opening = card.hidden;
   card.innerHTML = html;
   card.hidden = false;
-  $('unit-close').onclick = () => selectUnit(null);
+  if ($('unit-close')) $('unit-close').onclick = () => selectUnit(null);
+  for (const btn of card.querySelectorAll('.bar-row')) {
+    btn.onclick = () => {
+      if (btn.dataset.name === state.cat?.t_name) return;
+      state.cat = { theme: state.cat.theme, t_name: btn.dataset.name };
+      exitStoryIfActive();
+      render();
+    };
+  }
   if (calm()) return;
   if (opening) {
     card.animate(
