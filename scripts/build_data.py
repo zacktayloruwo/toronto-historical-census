@@ -87,6 +87,8 @@ birth_names = {
     "imb_cana__ns": "Canada, province not given",
     "imb_eurosppo": "Spain or Portugal",
     "imb_oceaaust": "Australia",
+    "imb_euro__ne": "Europe - Other",
+    "imb_asia__ne": "Asia - Other",
 }
 
 
