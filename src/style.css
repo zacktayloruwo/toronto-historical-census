@@ -406,6 +406,7 @@ select:focus { outline: none; border-bottom-color: var(--red); }
 .timeline .now .count { stroke: var(--red); opacity: 0.6; }
 .timeline .yr:hover .tick { fill: var(--red); stroke: var(--red); }
 .timeline .off .tick { stroke-dasharray: 2 2; opacity: 0.45; }
+.timeline .off .hit { cursor: not-allowed; }
 .timeline .off.past .tick { fill: var(--paper); }
 .timeline .yl { font-family: var(--head); font-size: 12px; letter-spacing: 0.042em; text-anchor: middle; fill: var(--ink); pointer-events: none; }
 .timeline .now .yl { font-size: 15px; font-weight: 600; fill: var(--red); }

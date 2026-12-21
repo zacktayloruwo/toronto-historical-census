@@ -95,8 +95,8 @@ function draw({ el, items, current, onPick }) {
     add(g, 'line', { x1: cx, x2: cx, y1: axis - 7, y2: axis - 7 - tick(d.units), class: 'count' });
     add(g, 'circle', { cx, cy: axis, r: d.year === current ? 6 : 4.2, class: `tick${d.year === current && moved ? ' pop' : ''}` });
     if (labelYears.includes(d.year)) add(g, 'text', { x: cx, y: axis + 24, class: 'yl' }, d.year);
-    add(g, 'title', {}, `${d.year}: ${d.units} areas${d.available ? '' : ' (topic not available)'}`);
-    g.addEventListener('click', () => onPick(d.year));
+    add(g, 'title', {}, `${d.year}: ${d.units} areas${d.available ? '' : ' (no data for this topic)'}`);
+    if (d.available) g.addEventListener('click', () => onPick(d.year));
   }
   el.replaceChildren(svg);
   // the rail is a slider: say where it is, and keep the current year in view when it scrolls

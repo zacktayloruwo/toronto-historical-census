@@ -156,6 +156,11 @@ let lastMode = null;
 const factCancels = [];
 async function render() {
   const token = ++renderToken;
+  // a topic without data this year moves to the nearest year that has it
+  if (!hasData(state.year)) {
+    const ok = YEARS.filter(hasData);
+    if (ok.length) state.year = ok.reduce((a, b) => (Math.abs(b - state.year) < Math.abs(a - state.year) ? b : a));
+  }
   const year = state.year;
   const set = chooseSet(year);
 
@@ -775,11 +780,19 @@ function wireEvents() {
   $('about-btn').onclick = () => $('about').showModal();
   $('play-btn').onclick = () => (playTimer ? stopPlay() : startPlay());
   $('timeline').addEventListener('keydown', (e) => {
-    const i = YEARS.indexOf(state.year);
-    if (e.key === 'ArrowRight' && i < YEARS.length - 1) { e.preventDefault(); exitStoryIfActive(); setYear(YEARS[i + 1]); }
-    if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); exitStoryIfActive(); setYear(YEARS[i - 1]); }
-    if (e.key === 'Home') { e.preventDefault(); exitStoryIfActive(); setYear(YEARS[0]); }
-    if (e.key === 'End') { e.preventDefault(); exitStoryIfActive(); setYear(YEARS[YEARS.length - 1]); }
+    // only years with data for what is shown can be picked
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const ok = YEARS.filter(hasData);
+    const go = {
+      ArrowRight: ok.find((y) => y > state.year),
+      ArrowLeft: ok.findLast((y) => y < state.year),
+      Home: ok[0],
+      End: ok[ok.length - 1],
+    }[e.key];
+    if (go == null || go === state.year) return;
+    exitStoryIfActive();
+    setYear(go);
   });
 }
 
